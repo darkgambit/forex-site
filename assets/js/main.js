@@ -1,0 +1,159 @@
+/* ==========================================================================
+   PipPath — navigation, affiliate wiring and position-size calculator.
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------ Header -- */
+
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-stuck", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.getElementById("primary-nav");
+  if (toggle && nav) {
+    const setOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+    };
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    nav.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+    document.addEventListener("click", (e) => {
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+  }
+
+  /* --------------------------------------------------------- Affiliates -- */
+
+  const config = window.AFFILIATE_LINKS || { brokers: {} };
+  const brokers = config.brokers || {};
+
+  document.querySelectorAll("[data-affiliate]").forEach((el) => {
+    const key = el.getAttribute("data-affiliate");
+    const broker = brokers[key];
+    if (!broker) return;
+
+    const url = (broker.url || "").trim();
+
+    if (url && /^https?:\/\//i.test(url)) {
+      el.setAttribute("href", url);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "sponsored noopener noreferrer");
+      el.removeAttribute("aria-disabled");
+      el.classList.remove("is-unset");
+      el.title = "Opens the broker's website (affiliate link)";
+    } else {
+      el.classList.add("is-unset");
+      el.title = "Affiliate link pending — this button currently opens our broker page";
+    }
+  });
+
+  const stamp = document.querySelector("[data-affiliate-updated]");
+  if (stamp && config.lastUpdated) stamp.textContent = config.lastUpdated;
+
+  /* ------------------------------------------------------ Calculator -- */
+
+  const calc = document.querySelector("[data-calc]");
+  if (calc) {
+    const balanceEl = calc.querySelector("#calc-balance");
+    const riskEl = calc.querySelector("#calc-risk");
+    const stopEl = calc.querySelector("#calc-stop");
+    const pipEl = calc.querySelector("#calc-pipvalue");
+    const levEl = calc.querySelector("#calc-leverage");
+    const errorEl = calc.querySelector("[data-calc-error]");
+
+    const money = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 2
+    });
+    const num = (el, fallback) => {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) ? v : fallback;
+    };
+
+    const run = () => {
+      const balance = num(balanceEl, 10000);
+      const riskPct = num(riskEl, 1);
+      const stop = num(stopEl, 20);
+      const pipValue = num(pipEl, 10);
+      const leverage = num(levEl, 100);
+
+      let error = "";
+      if (balance <= 0) error = "Account balance must be greater than zero.";
+      else if (riskPct <= 0 || riskPct > 100) error = "Risk must be between 0.1% and 100%.";
+      else if (stop <= 0) error = "Stop distance must be greater than zero.";
+      else if (pipValue <= 0) error = "Pip value must be greater than zero.";
+      else if (leverage <= 0) error = "Leverage must be greater than zero.";
+
+      if (errorEl) {
+        errorEl.textContent = error;
+        errorEl.hidden = !error;
+      }
+
+      if (error) {
+        calc.querySelectorAll("[data-out]").forEach((el) => (el.textContent = "—"));
+        return;
+      }
+
+      const riskAmount = (balance * riskPct) / 100;
+      const lots = riskAmount / (stop * pipValue);
+      const units = lots * 100000;
+      const margin = units / leverage;
+
+      const set = (key, value) => {
+        const el = calc.querySelector(`[data-out="${key}"]`);
+        if (el) el.textContent = value;
+      };
+
+      set("risk", money.format(riskAmount));
+      set("lots", lots.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 3 }));
+      set("units", new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Math.round(units)));
+      set("margin", money.format(margin));
+    };
+
+    calc.addEventListener("input", run);
+    calc.addEventListener("change", run);
+    calc.addEventListener("submit", (e) => e.preventDefault());
+    run();
+  }
+
+  /* ------------------------------------------------------------ Reveal -- */
+
+  const canAnimate =
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (canAnimate) {
+    const targets = document.querySelectorAll("[data-reveal]");
+    targets.forEach((el) => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(18px)";
+      el.style.transition = "opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1)";
+    });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "none";
+          io.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    targets.forEach((el) => io.observe(el));
+  }
+})();

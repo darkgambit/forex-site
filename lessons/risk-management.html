@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 1% Rule: Position Sizing and Risk Management | PipPath</title>
+<meta name="description" content="How much to risk per trade, how to calculate position size from your stop, why reward-to-risk and drawdown maths decide survival, and how to build a pre-trade checklist.">
+<meta name="theme-color" content="#5b5bd6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The 1% Rule: Position Sizing and Risk Management">
+<meta property="og:description" content="Why position sizing matters more than your entry — and how to calculate it in seconds.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The 1% Rule: Position Sizing and Risk Management",
+  "description": "How much to risk per trade, position sizing maths, reward-to-risk, drawdown and a pre-trade checklist.",
+  "author": { "@type": "Organization", "name": "PipPath" },
+  "publisher": { "@type": "Organization", "name": "PipPath" },
+  "dateModified": "2026-12-05"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="PipPath home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <g fill="currentColor">
+            <rect x="3.2" y="10" width="3.6" height="4.5" rx="1"/>
+            <rect x="10.2" y="6" width="3.6" height="8.5" rx="1"/>
+            <rect x="17.2" y="9" width="3.6" height="7" rx="1"/>
+          </g>
+          <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <path d="M5 7.5v2.5M5 14.5v2"/>
+            <path d="M12 3.8v2.2M12 14.5v2.2"/>
+            <path d="M19 6.5v2.5M19 16v2"/>
+          </g>
+        </svg>
+      </span>
+      <span>PipPath</span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="../learn.html" aria-current="true">Learn</a>
+      <a href="../brokers.html">Brokers</a>
+      <a href="../index.html#risk">Risk toolkit</a>
+      <a href="../index.html#faq">FAQ</a>
+      <a class="nav-cta btn btn-primary btn-sm" href="../learn.html">Start free course</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="../learn.html">Start free course</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../learn.html">Learn</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">The 1% rule</span>
+    </nav>
+  </div>
+
+  <article>
+    <header class="article-hero">
+      <div class="container">
+        <div class="article-meta">
+          <span class="chip chip--beginner">Level 2.1 · Beginner</span>
+          <span>10 min read</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span>Updated December 2026</span>
+        </div>
+        <h1>The 1% rule that keeps you alive</h1>
+        <p class="dek">You cannot control whether the next trade wins. You can control exactly how much it costs when it loses. That single lever is the difference between a learning curve and a blown account.</p>
+      </div>
+    </header>
+
+    <div class="container lesson-layout">
+      <div class="prose">
+        <p>Most beginners spend their time hunting entries. Professionals spend their time deciding how much to put at risk. It sounds backwards until you realise that entries are uncertain and position size is entirely within your control.</p>
+
+        <h2 id="why">Why 1% per trade?</h2>
+        <p>Risking 1% of your account on each trade means a losing streak is inconvenient, not fatal. Ten losses in a row cost about 10% of your capital — you need roughly 11% to recover. At 10% risk per trade, the same streak destroys two thirds of the account and demands a 200% return just to get back to even.</p>
+        <p>The rule is not magic, and 1% is a ceiling rather than a target. Many experienced traders risk 0.25%–0.5% per trade, especially when several positions are open at once.</p>
+
+        <div class="callout">
+          <strong>The formula:</strong> position size (lots) = risk in money ÷ (stop distance in pips × pip value per lot).<br>
+          With a $10,000 account at 1% risk, a 20-pip stop and $10 per pip: $100 ÷ (20 × $10) = <strong>0.5 lots</strong>.
+        </div>
+
+        <h2 id="sizing">Position sizing in four steps</h2>
+        <ol>
+          <li><strong>Decide the dollar risk.</strong> Account balance × risk percentage. On $5,000 at 1%, that is $50.</li>
+          <li><strong>Find the stop distance.</strong> Place it where the trade idea is proven wrong — beyond a structure level, not at a round number you like.</li>
+          <li><strong>Convert pips to dollars per lot.</strong> $10 per pip for a standard lot of a USD-quoted major; about $6.67 for USD/JPY at 150.</li>
+          <li><strong>Divide.</strong> $50 ÷ (30 pips × $10) = 0.166 lots, which you would round down to 0.16.</li>
+        </ol>
+        <p>If the answer is a position smaller than your broker's minimum, the trade is too large for your account. Either widen the account or skip the trade — do not raise the risk to make it fit.</p>
+        <p>The <a href="../index.html#risk">position size calculator</a> does this for you, including the margin requirement at your chosen leverage.</p>
+
+        <h2 id="stop">Where the stop loss belongs</h2>
+        <p>A stop is not a random number of pips; it is the price at which your reason for the trade no longer exists. Three practical guides:</p>
+        <ul>
+          <li><strong>Beyond structure.</strong> Place it past the swing low or high that would invalidate the setup, with a small buffer for spread and noise.</li>
+          <li><strong>Match volatility.</strong> A 15-pip stop on GBP/JPY during the London open is noise, not risk control. Use ATR or recent range to gauge a sensible distance.</li>
+          <li><strong>Then size the trade.</strong> Never move the stop further away to avoid a loss — that is how small, planned losses become account-ending ones.</li>
+        </ul>
+
+        <h2 id="rr">Reward-to-risk: the other half of the equation</h2>
+        <p>Reward-to-risk (R:R) compares what you stand to gain with what you stand to lose. A 1:2 trade risks $100 to make $200. This lets you be profitable without being right most of the time:</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Win rate</th><th scope="col">Average R:R</th><th scope="col">Expectancy per trade</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>40%</td><td>1:2</td><td class="num">+0.20R</td></tr>
+            <tr><td>50%</td><td>1:1.5</td><td class="num">+0.25R</td></tr>
+            <tr><td>60%</td><td>1:1</td><td class="num">+0.20R</td></tr>
+            <tr><td>50%</td><td>1:0.5</td><td class="num">−0.25R</td></tr>
+          </tbody>
+        </table>
+        <p>Expectancy = (win rate × average win) − (loss rate × average loss). If yours is negative, no amount of discipline saves the strategy. If it is positive, consistency is a matter of sample size and survival.</p>
+
+        <div class="callout callout--warn">
+          <strong>Do not force a ratio.</strong> A 1:2 target that price rarely reaches is worse than a 1:1.2 target that hits regularly. Measure both win rate and average R over at least 30–50 trades before drawing conclusions.
+        </div>
+
+        <h2 id="drawdown">Drawdown maths: why recovery is harder</h2>
+        <p>Losses and gains are not symmetrical. Lose 50% and you need a 100% gain to get back to where you started.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Drawdown</th><th scope="col">Gain needed to recover</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>−10%</td><td class="num">+11.1%</td></tr>
+            <tr><td>−20%</td><td class="num">+25.0%</td></tr>
+            <tr><td>−30%</td><td class="num">+42.9%</td></tr>
+            <tr><td>−50%</td><td class="num">+100.0%</td></tr>
+            <tr><td>−70%</td><td class="num">+233.3%</td></tr>
+          </tbody>
+        </table>
+        <p>This is why capital preservation beats aggressive growth. A trader who returns 20% a year with a 10% maximum drawdown is in a far stronger position than one who makes 60% and gives back 45%.</p>
+
+        <h2 id="total-risk">Total risk, not trade risk</h2>
+        <p>1% per trade is meaningless if you hold five correlated positions at once. Long EUR/USD, long GBP/USD and short USD/CHF are largely the same bet on a weaker dollar; a single news event can stop all three out together.</p>
+        <ul>
+          <li>Cap total open risk at 3%–6% of the account.</li>
+          <li>Treat correlated positions as one risk unit.</li>
+          <li>Avoid opening new trades minutes before major data if you cannot watch them.</li>
+        </ul>
+
+        <h2 id="routine">The pre-trade checklist</h2>
+        <p>Before clicking buy or sell, answer all six in writing — in your journal, not in your head:</p>
+        <ol>
+          <li>What is the setup, in one sentence a stranger could understand?</li>
+          <li>Where is my stop, and what would prove me wrong?</li>
+          <li>What is my target, and is the reward at least 1.5× the risk?</li>
+          <li>How many lots does my 1% rule allow?</li>
+          <li>What is my total open risk after this trade?</li>
+          <li>Am I trading the plan — or reacting to a candle?</li>
+        </ol>
+        <p>If any answer is "I'll figure it out", you are not trading a plan. Skip it. There is always another setup tomorrow.</p>
+
+        <div class="key-takeaways">
+          <h2>Key takeaways</h2>
+          <ul>
+            <li>Risk a fixed, small percentage per trade — 1% maximum, often less.</li>
+            <li>Position size is calculated from the stop, never guessed from conviction.</li>
+            <li>A positive expectancy needs both a realistic win rate and a sensible reward-to-risk.</li>
+            <li>Drawdowns compound against you; protecting capital is the growth strategy.</li>
+            <li>Cap total and correlated risk, and use a written pre-trade checklist.</li>
+          </ul>
+        </div>
+
+        <div class="article-foot">
+          <p class="small muted">Educational content only. Nothing here is financial advice, and leveraged forex trading carries a high risk of loss.</p>
+          <div class="pager">
+            <a href="pips-lots-leverage.html">
+              <span>Previous · 1.3</span>
+              <strong>← Pips, lots and leverage</strong>
+            </a>
+            <a href="choose-a-broker.html" style="text-align:right;">
+              <span>Next · 3.1</span>
+              <strong>How to choose a broker →</strong>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#why">Why 1% per trade</a></li>
+          <li><a href="#sizing">Position sizing</a></li>
+          <li><a href="#stop">Where stops belong</a></li>
+          <li><a href="#rr">Reward-to-risk</a></li>
+          <li><a href="#drawdown">Drawdown maths</a></li>
+          <li><a href="#total-risk">Total risk</a></li>
+          <li><a href="#routine">Pre-trade checklist</a></li>
+        </ol>
+        <div class="toc-cta">
+          <strong>Calculate your size</strong>
+          <p style="margin-top:.35rem;">Balance, risk %, stop distance — the calculator returns lots and margin.</p>
+          <a class="btn btn-primary btn-sm" href="../index.html#risk">Open calculator</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <g fill="currentColor">
+              <rect x="3.2" y="10" width="3.6" height="4.5" rx="1"/>
+              <rect x="10.2" y="6" width="3.6" height="8.5" rx="1"/>
+              <rect x="17.2" y="9" width="3.6" height="7" rx="1"/>
+            </g>
+            <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+              <path d="M5 7.5v2.5M5 14.5v2"/>
+              <path d="M12 3.8v2.2M12 14.5v2.2"/>
+              <path d="M19 6.5v2.5M19 16v2"/>
+            </g>
+          </svg>
+        </span>
+        <span>PipPath</span>
+      </a>
+      <p>A free, structured forex course for beginners. Learn the mechanics, respect the risk, and trade a plan.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Learn</h3>
+      <ul>
+        <li><a href="../learn.html">Full curriculum</a></li>
+        <li><a href="what-is-forex.html">What is forex?</a></li>
+        <li><a href="currency-pairs.html">Currency pairs</a></li>
+        <li><a href="pips-lots-leverage.html">Pips &amp; lots</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Tools</h3>
+      <ul>
+        <li><a href="../index.html#risk">Position size calculator</a></li>
+        <li><a href="risk-management.html">Risk management</a></li>
+        <li><a href="../brokers.html">Broker comparison</a></li>
+        <li><a href="choose-a-broker.html">Choosing a broker</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="../disclaimer.html">Risk &amp; affiliate disclosure</a></li>
+        <li><a href="../privacy.html">Privacy policy</a></li>
+        <li><a href="../terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 PipPath. All rights reserved.</p>
+    <nav aria-label="Legal">
+      <a href="../disclaimer.html">Disclaimer</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="risk-note"><strong>Risk warning:</strong> trading foreign exchange on margin carries a high level of risk and may not be suitable for everyone. Leverage can work against you as easily as for you. Before trading, consider your objectives, experience and risk appetite, and never risk money you cannot afford to lose. PipPath is an educational website, not a broker, investment adviser or signal service. Nothing here is financial advice. Affiliate links may earn us a commission.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/affiliates.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
