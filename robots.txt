@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pippath.pages.dev/sitemap.xml
+Sitemap: https://learntotrade-forex.pages.dev/sitemap.xml

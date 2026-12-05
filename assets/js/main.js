@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PipPath — navigation, affiliate wiring and position-size calculator.
+   LearnToTrade — navigation, affiliate wiring and position-size calculator.
    ========================================================================== */
 
 (function () {
