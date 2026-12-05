@@ -787,7 +787,7 @@ table.compare tbody tr:hover { background: color-mix(in oklab, var(--surface-2) 
   flex: none;
 }
 .broker-name strong { display: block; font-size: 0.92rem; line-height: 1.25; }
-.broker-name span { display: block; font-size: 0.74rem; color: var(--muted); }
+.broker-name div > span { display: block; font-size: 0.74rem; color: var(--muted); }
 table.compare .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.compare .muted { color: var(--muted); font-size: 0.82rem; }
 .rating {

@@ -10,7 +10,7 @@
    4. Every button on the site with data-affiliate="<key>" updates automatically.
       Buttons without a URL stay inactive (they scroll to the disclosure note).
 
-   Keys are used in HTML like:  <a data-affiliate="pepperstone" ...>
+   Keys are used in HTML like:  <a data-affiliate="vantage" ...>
    ========================================================================== */
 
 window.AFFILIATE_LINKS = {
@@ -23,30 +23,6 @@ window.AFFILIATE_LINKS = {
       url: "https://www.vantagemarkets.com/open-live-account/?affid=NzI2NjAzOQ%3D%3D&invitecode=zo9bfX6p",
       promo: "",
       cta: "Open a Vantage account"
-    },
-    pepperstone: {
-      name: "Pepperstone",
-      url: "", // <-- paste your Pepperstone affiliate URL here
-      promo: "",
-      cta: "Visit Pepperstone"
-    },
-    icmarkets: {
-      name: "IC Markets",
-      url: "", // <-- paste your IC Markets affiliate URL here
-      promo: "",
-      cta: "Visit IC Markets"
-    },
-    oanda: {
-      name: "OANDA",
-      url: "", // <-- paste your OANDA affiliate URL here
-      promo: "",
-      cta: "Visit OANDA"
-    },
-    xm: {
-      name: "XM",
-      url: "", // <-- paste your XM affiliate URL here
-      promo: "",
-      cta: "Visit XM"
     }
   }
 };
