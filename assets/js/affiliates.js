@@ -18,6 +18,12 @@ window.AFFILIATE_LINKS = {
   lastUpdated: "December 2026",
 
   brokers: {
+    vantage: {
+      name: "Vantage",
+      url: "https://www.vantagemarkets.com/open-live-account/?affid=NzI2NjAzOQ%3D%3D&invitecode=zo9bfX6p",
+      promo: "",
+      cta: "Open a Vantage account"
+    },
     pepperstone: {
       name: "Pepperstone",
       url: "", // <-- paste your Pepperstone affiliate URL here

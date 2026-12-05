@@ -35,6 +35,36 @@
     });
   }
 
+  /* --------------------------------------------------------------- Theme -- */
+
+  const root = document.documentElement;
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const THEME_COLORS = { light: "#f9f9fc", dark: "#14161e" };
+  const activeTheme = () =>
+    root.getAttribute("data-theme") || (darkQuery.matches ? "dark" : "light");
+
+  const paintTheme = () => {
+    const mode = activeTheme();
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(mode === "dark"));
+      themeToggle.setAttribute("aria-label", mode === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
+    if (themeColor) themeColor.setAttribute("content", THEME_COLORS[mode]);
+  };
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = activeTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (error) {}
+      paintTheme();
+    });
+  }
+  if (darkQuery.addEventListener) darkQuery.addEventListener("change", paintTheme);
+  paintTheme();
+
   /* --------------------------------------------------------- Affiliates -- */
 
   const config = window.AFFILIATE_LINKS || { brokers: {} };
