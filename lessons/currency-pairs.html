@@ -176,6 +176,37 @@
         <p>On EUR/USD, one pip on a standard lot (100,000 units) is worth roughly $10. A 1.2-pip spread therefore costs about $12 per standard lot, round trip excluded. On a 0.1 lot (mini) position, the same spread costs about $1.20.</p>
         <p>This is why new traders should avoid pairs with 3–5 pip spreads until size and strategy justify them: a strategy that wins 55% of the time can be turned into a loser purely by transaction costs.</p>
 
+        <figure class="viz" data-viz="spread-lab">
+          <div class="viz-head">
+            <div>
+              <span class="viz-kicker">Live simulation</span>
+              <h3>The spread is a cost you pay the moment you enter</h3>
+            </div>
+            <div class="viz-buttons" role="group" aria-label="Currency pair">
+              <button class="viz-btn" type="button" data-pair="eurusd" aria-pressed="true">EUR/USD</button>
+              <button class="viz-btn" type="button" data-pair="gbpusd" aria-pressed="false">GBP/USD</button>
+              <button class="viz-btn" type="button" data-pair="usdjpy" aria-pressed="false">USD/JPY</button>
+            </div>
+          </div>
+
+          <div class="viz-stats">
+            <div class="viz-stat"><span>Bid</span><strong data-spread-bid>&mdash;</strong></div>
+            <div class="viz-stat"><span>Ask</span><strong data-spread-ask>&mdash;</strong></div>
+            <div class="viz-stat"><span>Typical spread</span><strong data-spread-size>&mdash;</strong></div>
+            <div class="viz-stat"><span>Cost per 1.0 lot</span><strong data-spread-cost>&mdash;</strong></div>
+          </div>
+
+          <canvas class="viz-canvas viz-canvas--spread" data-viz-canvas aria-hidden="true">Animated price chart with a green bid line, a red ask line and the spread shaded between them.</canvas>
+
+          <div class="viz-trade">
+            <button class="viz-btn viz-btn--buy" type="button" data-trade-buy>Buy at ask</button>
+            <button class="viz-btn viz-btn--sell" type="button" data-trade-sell>Sell at bid</button>
+            <button class="viz-btn" type="button" data-trade-close disabled>Close trade</button>
+            <span class="viz-pnl" data-spread-pnl>No open trade</span>
+          </div>
+          <figcaption>Simulated prices. Enter a trade and you begin behind by the spread &mdash; the market must travel that distance before you break even. Switch pairs to see how a wider spread multiplies your cost per lot.</figcaption>
+        </figure>
+
         <h2 id="liquidity">Liquidity: why some pairs behave better</h2>
         <p>Liquidity is how easily you can buy or sell without moving the price. High liquidity means tighter spreads, less slippage and cleaner technical behaviour. EUR/USD, USD/JPY and GBP/USD are the deepest; exotics are the shallowest.</p>
         <p>Liquidity also changes by session. A pair that looks calm in the Asian session can become violent when London opens. If you trade a London breakout, you are really trading a change in liquidity as much as a change in opinion.</p>
@@ -310,5 +341,6 @@
 
 <script src="../assets/js/affiliates.js"></script>
 <script src="../assets/js/main.js"></script>
+<script src="../assets/js/lessons-visuals.js"></script>
 </body>
 </html>

@@ -179,6 +179,43 @@
         </table>
         <p>The margin is not a fee. It is capital set aside while the trade is open, returned to your free balance when you close. What you can lose, however, is not capped at the margin — it is capped by your stop loss.</p>
 
+        <figure class="viz" data-viz="leverage-lab">
+          <div class="viz-head">
+            <div>
+              <span class="viz-kicker">Interactive</span>
+              <h3>Slide your balance and watch leverage change the margin</h3>
+            </div>
+            <div class="viz-buttons" role="group" aria-label="Leverage">
+              <button class="viz-btn" type="button" data-leverage="30" aria-pressed="false">1:30</button>
+              <button class="viz-btn" type="button" data-leverage="100" aria-pressed="true">1:100</button>
+              <button class="viz-btn" type="button" data-leverage="500" aria-pressed="false">1:500</button>
+            </div>
+          </div>
+
+          <div class="viz-controls">
+            <div class="viz-control">
+              <label for="viz-balance">Account balance <output for="viz-balance" data-balance-out>$1,000</output></label>
+              <input class="viz-range" id="viz-balance" type="range" min="100" max="10000" step="100" value="1000" data-balance>
+            </div>
+          </div>
+
+          <div class="viz-meters">
+            <div>
+              <div class="viz-meter-label"><span>Margin locked by one standard lot ($100,000)</span><strong data-margin>$1,000</strong></div>
+              <div class="viz-bar" data-margin-bar role="progressbar" aria-label="Margin as a share of your balance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span data-margin-fill style="width:100%"></span></div>
+            </div>
+          </div>
+
+          <div class="viz-stats">
+            <div class="viz-stat"><span>Margin as % of balance</span><strong data-margin-percent>&mdash;</strong></div>
+            <div class="viz-stat"><span>Free margin left</span><strong data-free-margin>&mdash;</strong></div>
+            <div class="viz-stat"><span>Move that empties the account</span><strong data-pips-to-zero>&mdash;</strong></div>
+          </div>
+
+          <p class="viz-note" data-leverage-note></p>
+          <figcaption>One standard lot is always $100,000 of currency. Margin is the slice of your balance locked while the trade is open &mdash; more leverage means a smaller slice, not a smaller risk. The last figure is how far EUR/USD would need to move against a 1.0-lot position to lose the whole balance, ignoring the broker&rsquo;s stop-out.</figcaption>
+        </figure>
+
         <h3>How leverage hurts</h3>
         <p>Suppose you have $1,000, use 1:500 leverage and open one standard lot of EUR/USD. Your margin requirement is about $220, so the trade is allowed. Now the price moves 30 pips against you:</p>
         <p><code>30 pips × $10 per pip = $300 loss</code></p>
@@ -312,5 +349,6 @@
 
 <script src="../assets/js/affiliates.js"></script>
 <script src="../assets/js/main.js"></script>
+<script src="../assets/js/lessons-visuals.js"></script>
 </body>
 </html>

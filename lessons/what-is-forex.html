@@ -178,6 +178,30 @@
         </table>
         <p>The London–New York overlap, roughly 13:00 to 17:00 UTC, is usually the busiest window. Hours shift with daylight saving, so check a live session clock rather than memorising these.</p>
 
+        <figure class="viz" data-viz="session-clock">
+          <div class="viz-head">
+            <div>
+              <span class="viz-kicker">Live visualization</span>
+              <h3>Follow the trading day around the globe</h3>
+            </div>
+            <button class="viz-btn" type="button" data-viz-toggle aria-pressed="false">Pause</button>
+          </div>
+          <div class="viz-body viz-body--clock">
+            <canvas class="viz-canvas viz-canvas--clock" data-viz-canvas aria-hidden="true">Animated 24-hour ring chart showing when the Sydney, Tokyo, London and New York forex sessions are open.</canvas>
+            <div class="viz-readout">
+              <p class="viz-time"><span data-clock-time>--:--</span> <span class="viz-muted">UTC</span></p>
+              <p class="viz-status" data-clock-status>Calculating active sessions&hellip;</p>
+              <ul class="viz-legend">
+                <li><span class="viz-swatch" style="background:#8b95c9"></span>Sydney 21:00&ndash;06:00</li>
+                <li><span class="viz-swatch" style="background:#7c6cf0"></span>Tokyo 00:00&ndash;09:00</li>
+                <li><span class="viz-swatch" style="background:#2fbf8f"></span>London 08:00&ndash;17:00</li>
+                <li><span class="viz-swatch" style="background:#e8a33d"></span>New York 13:00&ndash;22:00</li>
+              </ul>
+            </div>
+          </div>
+          <figcaption>Each ring is one session, drawn in UTC. Bright, thick arcs are open right now and the hand follows the current time. The London&ndash;New York overlap (13:00&ndash;17:00 UTC) is where spreads are tightest and moves are cleanest.</figcaption>
+        </figure>
+
         <h2 id="why-prices-move">Why do exchange rates move?</h2>
         <p>Currencies are relative. A pair moves when one side's outlook changes compared with the other's. The main forces are:</p>
         <ul>
@@ -314,5 +338,6 @@
 
 <script src="../assets/js/affiliates.js"></script>
 <script src="../assets/js/main.js"></script>
+<script src="../assets/js/lessons-visuals.js"></script>
 </body>
 </html>
