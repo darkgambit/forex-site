@@ -121,6 +121,31 @@
   </div>
 </header>
 
+<div class="ticker" role="marquee" aria-label="Simulated currency pair prices — not live market data">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span class="ticker-item" data-pair="EURUSD" data-price="1.1087" data-open="1.1041" data-dec="4"><span class="t-pair">EUR/USD</span><span class="t-price">1.1087</span><span class="t-chg">+0.42%</span></span>
+      <span class="ticker-item" data-pair="GBPUSD" data-price="1.2734" data-open="1.2757" data-dec="4"><span class="t-pair">GBP/USD</span><span class="t-price">1.2734</span><span class="t-chg">-0.18%</span></span>
+      <span class="ticker-item" data-pair="USDJPY" data-price="149.62" data-open="149.16" data-dec="2"><span class="t-pair">USD/JPY</span><span class="t-price">149.62</span><span class="t-chg">+0.31%</span></span>
+      <span class="ticker-item" data-pair="AUDUSD" data-price="0.6588" data-open="0.6580" data-dec="4"><span class="t-pair">AUD/USD</span><span class="t-price">0.6588</span><span class="t-chg">+0.12%</span></span>
+      <span class="ticker-item" data-pair="USDCHF" data-price="0.8842" data-open="0.8850" data-dec="4"><span class="t-pair">USD/CHF</span><span class="t-price">0.8842</span><span class="t-chg">-0.09%</span></span>
+      <span class="ticker-item" data-pair="USDCAD" data-price="1.3651" data-open="1.3621" data-dec="4"><span class="t-pair">USD/CAD</span><span class="t-price">1.3651</span><span class="t-chg">+0.22%</span></span>
+      <span class="ticker-item" data-pair="EURGBP" data-price="0.8709" data-open="0.8705" data-dec="4"><span class="t-pair">EUR/GBP</span><span class="t-price">0.8709</span><span class="t-chg">+0.05%</span></span>
+      <span class="ticker-item" data-pair="XAUUSD" data-price="2418.40" data-open="2403.30" data-dec="2"><span class="t-pair">XAU/USD</span><span class="t-price">2418.40</span><span class="t-chg">+0.63%</span></span>
+    </div>
+    <div class="ticker-group" aria-hidden="true">
+      <span class="ticker-item" data-pair="EURUSD" data-price="1.1087" data-open="1.1041" data-dec="4"><span class="t-pair">EUR/USD</span><span class="t-price">1.1087</span><span class="t-chg">+0.42%</span></span>
+      <span class="ticker-item" data-pair="GBPUSD" data-price="1.2734" data-open="1.2757" data-dec="4"><span class="t-pair">GBP/USD</span><span class="t-price">1.2734</span><span class="t-chg">-0.18%</span></span>
+      <span class="ticker-item" data-pair="USDJPY" data-price="149.62" data-open="149.16" data-dec="2"><span class="t-pair">USD/JPY</span><span class="t-price">149.62</span><span class="t-chg">+0.31%</span></span>
+      <span class="ticker-item" data-pair="AUDUSD" data-price="0.6588" data-open="0.6580" data-dec="4"><span class="t-pair">AUD/USD</span><span class="t-price">0.6588</span><span class="t-chg">+0.12%</span></span>
+      <span class="ticker-item" data-pair="USDCHF" data-price="0.8842" data-open="0.8850" data-dec="4"><span class="t-pair">USD/CHF</span><span class="t-price">0.8842</span><span class="t-chg">-0.09%</span></span>
+      <span class="ticker-item" data-pair="USDCAD" data-price="1.3651" data-open="1.3621" data-dec="4"><span class="t-pair">USD/CAD</span><span class="t-price">1.3651</span><span class="t-chg">+0.22%</span></span>
+      <span class="ticker-item" data-pair="EURGBP" data-price="0.8709" data-open="0.8705" data-dec="4"><span class="t-pair">EUR/GBP</span><span class="t-price">0.8709</span><span class="t-chg">+0.05%</span></span>
+      <span class="ticker-item" data-pair="XAUUSD" data-price="2418.40" data-open="2403.30" data-dec="2"><span class="t-pair">XAU/USD</span><span class="t-price">2418.40</span><span class="t-chg">+0.63%</span></span>
+    </div>
+  </div>
+</div>
+
 <main id="main">
 
   <!-- ============================================================ HERO -->
@@ -155,12 +180,12 @@
               </div>
             </div>
             <div class="chart-price">
-              <strong>1.1087</strong>
-              <span>+0.42%</span>
+              <strong data-live-price>1.1087</strong>
+              <span data-live-change>+0.42%</span>
             </div>
           </div>
 
-          <svg class="chart" viewBox="0 0 540 270" role="img" aria-label="Illustration of a rising EUR/USD candlestick chart with a take-profit line above and a stop-loss line below the price.">
+          <svg class="chart" data-hero-chart viewBox="0 0 540 270" role="img" aria-label="Illustration of a rising EUR/USD candlestick chart with a take-profit line above and a stop-loss line below the price.">
             <g stroke="var(--line)" stroke-width="1" stroke-dasharray="3 7">
               <line x1="16" y1="46" x2="524" y2="46"/>
               <line x1="16" y1="100" x2="524" y2="100"/>
@@ -168,10 +193,10 @@
               <line x1="16" y1="208" x2="524" y2="208"/>
               <line x1="16" y1="256" x2="524" y2="256"/>
             </g>
-            <line x1="16" y1="178" x2="524" y2="178" stroke="#2fbf8f" stroke-width="1.4" stroke-dasharray="7 6" opacity="0.65"/>
-            <line x1="16" y1="243" x2="524" y2="243" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="7 6" opacity="0.6"/>
-            <text x="20" y="172" fill="#2fbf8f" font-size="10" font-weight="700" font-family="ui-monospace, monospace">TAKE PROFIT</text>
-            <text x="20" y="237" fill="#e5484d" font-size="10" font-weight="700" font-family="ui-monospace, monospace">STOP LOSS</text>
+            <line x1="16" y1="84" x2="524" y2="84" stroke="#2fbf8f" stroke-width="1.4" stroke-dasharray="7 6" opacity="0.65"/>
+            <line x1="16" y1="216" x2="524" y2="216" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="7 6" opacity="0.6"/>
+            <text x="522" y="78" text-anchor="end" fill="#2fbf8f" font-size="10" font-weight="700" font-family="ui-monospace, monospace">TAKE PROFIT</text>
+            <text x="522" y="231" text-anchor="end" fill="#e5484d" font-size="10" font-weight="700" font-family="ui-monospace, monospace">STOP LOSS</text>
 
             <line x1="31.5" y1="206" x2="31.5" y2="185" stroke="#2fbf8f" stroke-width="1.6" stroke-linecap="round"/>
             <rect x="26" y="190" width="11" height="10" rx="1.6" fill="#2fbf8f"/>
@@ -213,10 +238,21 @@
             <rect x="476" y="103" width="11" height="14" rx="1.6" fill="#2fbf8f"/>
             <line x1="506.5" y1="111" x2="506.5" y2="87" stroke="#2fbf8f" stroke-width="1.6" stroke-linecap="round"/>
             <rect x="501" y="95" width="11" height="8" rx="1.6" fill="#2fbf8f"/>
+
+            <g class="price-beacon" aria-hidden="true">
+              <path class="price-trail" d="M26 192 L106 176 L156 166 L206 155 L256 147 L306 140 L356 131 L406 121 L456 112 L506 100 L524 96" pathLength="1" fill="none" stroke="#2fbf8f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="hero-price-path" d="M26 192 L106 176 L156 166 L206 155 L256 147 L306 140 L356 131 L406 121 L456 112 L506 100 L524 96" fill="none" stroke="none"/>
+              <circle class="price-halo" r="9" fill="#2fbf8f">
+                <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#hero-price-path"/></animateMotion>
+              </circle>
+              <circle class="price-dot" r="3.6" fill="#2fbf8f">
+                <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#hero-price-path"/></animateMotion>
+              </circle>
+            </g>
           </svg>
 
           <div class="chart-legend" style="justify-content: flex-end;">
-            <span>Demo chart · not live prices</span>
+            <span class="chart-sim"><span class="sim-dot" aria-hidden="true"></span> Simulated market · not live prices</span>
           </div>
         </div>
 
@@ -702,5 +738,6 @@
 
 <script src="assets/js/affiliates.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/hero-live.js"></script>
 </body>
 </html>
