@@ -58,7 +58,7 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
       </button>
       <div class="menu-dd">
-        <button class="btn btn-primary btn-sm menu-dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="site-menu">Start free course <svg class="dd-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="menu-dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" title="Menu"><svg class="dd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <div class="menu-dd-panel" id="site-menu" role="menu" hidden>
           <a role="menuitem" href="index.html#start-here">Start here</a>
           <a role="menuitem" href="learn.html">Learn</a>
@@ -98,7 +98,8 @@
     <h2>Cookies</h2>
     <p>This site uses a small number of cookies or similar storage technologies:</p>
     <ul>
-      <li><strong>Essential</strong> — needed for the site to function, such as remembering interface preferences.</li>
+      <li><strong>Essential</strong> — needed for the site to function, such as remembering interface preferences (light or dark theme) and which How to Earn lessons you have passed. This is kept in your browser's local storage and never leaves your device unless you create an account.</li>
+      <li><strong>Sign-in session</strong> — only if you create an account and log in: a session token kept in local storage so you stay signed in. Logging out removes it.</li>
       <li><strong>Analytics</strong> — Cloudflare Web Analytics, which is cookieless. Nothing is stored on your device for measurement.</li>
       <li><strong>Affiliate tracking</strong> — set by brokers or affiliate networks when you click an outbound link, so a referral can be attributed to this site.</li>
     </ul>
@@ -114,8 +115,17 @@
     <h2>Your rights</h2>
     <p>Depending on where you live, you may have the right to access, correct, delete or restrict the processing of your personal data, to object to processing, to data portability, and to lodge a complaint with your local supervisory authority. To exercise these rights, contact us using the details published on this website.</p>
 
+    <h2 id="accounts">Optional accounts</h2>
+    <p>You never need an account to use this site. If you choose to register so your lesson progress is saved, we collect your <strong>email address</strong>, a <strong>password</strong> and your <strong>course progress</strong> (which of the four How to Earn lessons you have passed).</p>
+    <ul>
+      <li>Accounts are run by our sign-in provider, <strong>Supabase</strong>, acting as our data processor. Your password is sent over an encrypted (HTTPS) connection and stored only as a salted, one-way hash; we can never see it.</li>
+      <li>Your progress is stored in a database protected by row-level security, so each account can read and change only its own progress.</li>
+      <li>We use your email only to confirm your account, reset your password and send messages you ask for. We do not sell it or use it for marketing without your consent.</li>
+      <li>You can delete your account at any time from the <a href="account.html">account page</a>. This permanently erases your email, password hash and saved progress.</li>
+    </ul>
+
     <h2>Retention</h2>
-    <p>Contact messages and newsletter records are kept only as long as needed for the purpose they were collected, or as required by law. Server logs are retained for a short period for security and diagnostics.</p>
+    <p>Contact messages and newsletter records are kept only as long as needed for the purpose they were collected, or as required by law. Account data is kept until you delete your account. Server logs are retained for a short period for security and diagnostics.</p>
 
     <h2>Children</h2>
     <p>This site is intended for adults. We do not knowingly collect personal information from anyone under 18. If you believe a minor has provided us with data, please contact us so we can remove it.</p>
@@ -192,5 +202,6 @@
 
 <script src="assets/js/affiliates.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/account.js"></script>
 </body>
 </html>

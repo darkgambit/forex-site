@@ -18,7 +18,7 @@
   const ddBtn = document.querySelector(".menu-dd-btn");
   const ddPanel = document.getElementById("site-menu");
   if (ddBtn && ddPanel) {
-    const items = () => Array.from(ddPanel.querySelectorAll("a"));
+    const items = () => Array.from(ddPanel.querySelectorAll("a, button"));
     const setOpen = (open, focusFirst) => {
       ddBtn.setAttribute("aria-expanded", String(open));
       ddPanel.hidden = !open;
@@ -33,7 +33,7 @@
       if (e.key === "ArrowDown") { e.preventDefault(); list[(i + 1) % list.length].focus(); }
       if (e.key === "ArrowUp") { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
     });
-    ddPanel.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    ddPanel.addEventListener("click", (e) => { if (e.target.closest("a, button")) setOpen(false); });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !ddPanel.hidden) { setOpen(false); ddBtn.focus(); }
     });

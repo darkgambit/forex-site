@@ -36,6 +36,9 @@
     });
   }
   apply();
+  // account.js rewrites local progress after loading it from the account
+  document.addEventListener("tfb:progress-loaded", apply);
+  var changed = function () { document.dispatchEvent(new CustomEvent("tfb:progress")); };
 
   /* -------------------------------------------- locked links and notices */
 
@@ -60,6 +63,7 @@
       if (!window.confirm("Reset your How to Earn progress in this browser?")) return;
       try { for (var i = 1; i <= TOTAL; i++) localStorage.removeItem(key(i)); } catch (error) {}
       apply();
+      changed();
     }
   });
 
@@ -155,6 +159,7 @@
         if (ok) {
           try { localStorage.setItem(key(lesson), "1"); } catch (error) {}
           apply();
+          changed();
           var go = el("a", "btn btn-primary", nextLabel + " →");
           go.href = nextHref;
           actions.appendChild(go);
@@ -163,6 +168,16 @@
         again.type = "button";
         again.addEventListener("click", function () { render(); quiz.scrollIntoView({ behavior: "smooth", block: "start" }); });
         actions.appendChild(again);
+        var acct = window.TFBAccount;
+        if (ok && acct && !acct.current()) {
+          var save = el("p", "quiz-save");
+          save.appendChild(document.createTextNode("Want to keep this progress on any device? "));
+          var link = el("a", null, "Register to save your progress");
+          link.href = acct.accountUrl + "#register";
+          save.appendChild(link);
+          save.appendChild(document.createTextNode(" — it's optional."));
+          actions.appendChild(save);
+        }
       });
 
       body.appendChild(form);
