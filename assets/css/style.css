@@ -2244,3 +2244,4 @@ table.compare thead th { background: var(--navy-800); color: #fff; }
 .earn-root .if-done { display: none; }
 .is-earn-complete .earn-root .if-done { display: inline; }
 .is-earn-complete .earn-root .if-todo { display: none; }
+.ticker .t-price { color: #9fb3c8; }
