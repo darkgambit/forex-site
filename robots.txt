@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://learntotrade-forex.pages.dev/sitemap.xml
+Sitemap: https://tradingforbeginners.pages.dev/sitemap.xml

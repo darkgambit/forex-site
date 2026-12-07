@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LearnToTrade — lesson visualisations (canvas, no dependencies).
+   TradingForBeginners — lesson visualisations (canvas, no dependencies).
    Loaded only on lesson pages that contain [data-viz] elements.
    ========================================================================== */
 

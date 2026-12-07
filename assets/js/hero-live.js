@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LearnToTrade — simulated market tape and hero price readout.
+   TradingForBeginners — simulated market tape and hero price readout.
    Every figure here is illustrative: nothing on this page is live market data.
    ========================================================================== */
 

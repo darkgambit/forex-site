@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LearnToTrade — navigation, affiliate wiring and position-size calculator.
+   TradingForBeginners — navigation, affiliate wiring and position-size calculator.
    ========================================================================== */
 
 (function () {
