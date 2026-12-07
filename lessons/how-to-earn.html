@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to Earn From Trading: The Beginner's Starting Point | TradingForBeginners</title>
-<meta name="description" content="How traders make money in any market: long and short trades, owning vs trading the price, the profit formula, costs, leverage and positive expectancy.">
+<title>How to Earn From Trading: Start Here | TradingForBeginners</title>
+<meta name="description" content="The required starting point: 4 short lessons with quizzes on what trading is, buying and selling, reading a chart, and risk. Pass them to unlock five markets.">
 <link rel="canonical" href="https://tradingforbeginners.pages.dev/lessons/how-to-earn">
 <meta property="og:url" content="https://tradingforbeginners.pages.dev/lessons/how-to-earn">
 <meta property="og:site_name" content="TradingForBeginners">
@@ -13,12 +13,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Earn From Trading">
-<meta name="twitter:description" content="The one idea every market shares — then choose forex, gold, crypto, stocks or indices.">
+<meta name="twitter:description" content="4 short lessons with quizzes. Pass them to unlock Forex, Gold, Crypto, Stocks and Indices.">
 <meta name="twitter:image" content="https://tradingforbeginners.pages.dev/assets/og.png">
 <meta name="theme-color" content="#102f55">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Earn From Trading">
-<meta property="og:description" content="The one idea every market shares — then choose forex, gold, crypto, stocks or indices.">
+<meta property="og:description" content="4 short lessons with quizzes. Pass them to unlock Forex, Gold, Crypto, Stocks and Indices.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
         document.documentElement.setAttribute("data-theme", storedTheme);
       }
     } catch (error) {}
-    try { if (localStorage.getItem("tfb-earn-complete") === "1") document.documentElement.classList.add("is-earn-complete"); } catch (error) {}
+    try { var d = document.documentElement, n = 0; for (var i = 1; i <= 4; i++) { if (localStorage.getItem("tfb-earn-l" + i) === "1") { d.classList.add("earn-l" + i); n++; } } if (n === 4) d.classList.add("is-earn-complete"); } catch (error) {}
   </script>
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="application/ld+json">
@@ -38,7 +38,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "How to Earn From Trading",
-  "description": "How traders make money in any market: long and short trades, owning vs trading the price, the profit formula, costs, leverage and positive expectancy.",
+  "description": "The required starting point: 4 short lessons with quizzes on what trading is, buying and selling, reading a chart, and risk. Pass them to unlock five markets.",
   "inLanguage": "en",
   "url": "https://tradingforbeginners.pages.dev/lessons/how-to-earn",
   "publisher": {
@@ -71,25 +71,21 @@
       <span>Trading<span class="brand-accent">ForBeginners</span></span>
     </a>
 
-    <nav class="nav" id="primary-nav" aria-label="Primary">
-      <a href="../index.html#start-here">Start here</a>
-      <a href="../learn.html">Learn</a>
-      <a href="../brokers.html">Brokers</a>
-      <a href="../index.html#risk">Risk toolkit</a>
-      <a href="../index.html#faq">FAQ</a>
-      <a class="nav-cta btn btn-primary btn-sm" href="../learn.html">Start free course</a>
-    </nav>
-
     <div class="header-actions">
       <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
       </button>
-      <a class="btn btn-primary btn-sm" href="../learn.html">Start free course</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
+      <div class="menu-dd">
+        <button class="btn btn-primary btn-sm menu-dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="site-menu">Start free course <svg class="dd-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="menu-dd-panel" id="site-menu" role="menu" hidden>
+          <a role="menuitem" href="../index.html#start-here">Start here</a>
+          <a role="menuitem" href="../learn.html">Learn</a>
+          <a role="menuitem" href="../brokers.html">Brokers</a>
+          <a role="menuitem" href="../index.html#risk">Risk toolkit</a>
+          <a role="menuitem" href="../index.html#faq">FAQ</a>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -99,8 +95,6 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="../index.html">Home</a>
       <span class="sep" aria-hidden="true">/</span>
-      <a href="../index.html#start-here">Start here</a>
-      <span class="sep" aria-hidden="true">/</span>
       <span aria-current="page">How to earn from trading</span>
     </nav>
   </div>
@@ -109,141 +103,81 @@
     <header class="article-hero">
       <div class="container">
         <div class="article-meta">
-          <span class="chip chip--beginner">Step 1 · Start here</span>
-          <span>10 min read</span>
+          <span class="chip chip--beginner">Step 1 · Required</span>
+          <span>4 lessons · ~20 min</span>
           <span class="dot-sep" aria-hidden="true"></span>
           <span>Updated December 2026</span>
         </div>
         <h1>How to earn from trading</h1>
-        <p class="dek">Every market — currencies, gold, crypto, stocks, indices — pays traders the same way. Learn that one idea, the costs that come with it and how traders earn over time, then choose your market.</p>
+        <p class="dek">Four short lessons, each with a quick quiz. Pass them all to unlock the five markets.</p>
       </div>
     </header>
 
     <div class="container lesson-layout">
       <div class="prose">
-
-        <p>Before you pick a market, you need the one idea every market shares. Whether you trade euros, gold, Bitcoin, Apple shares or the S&amp;P 500, you make or lose money in exactly the same way: <strong>the price moves between the moment you open a trade and the moment you close it.</strong> Everything else is detail.</p>
-        <p>This session takes about ten minutes. At the end you choose the market you want to learn first.</p>
-
-        <h2 id="the-idea">The one idea: buy low, sell high — or the reverse</h2>
-        <p>There are only two directions a trade can take:</p>
+        <p class="locked-notice" data-locked-notice hidden>That market is still locked. Pass the 4 lessons below first — then every market opens.</p>
+        <p>Before you choose a market, you learn how trading actually works. This part is required, and it is the same for every market.</p>
         <ul>
-          <li><strong>Long (buy):</strong> you open by buying and close by selling. You earn if the price <em>rises</em> while you hold it.</li>
-          <li><strong>Short (sell):</strong> you open by selling and close by buying back. You earn if the price <em>falls</em>.</li>
+          <li><strong>4 short lessons</strong>, about 5 minutes each.</li>
+          <li>Every lesson ends with a <strong>3-question quiz</strong>. Get 2 of 3 right to pass.</li>
+          <li>Passing a quiz unlocks the next lesson. Pass all 4 and the <strong>5 markets unlock</strong>: Forex, Gold, Crypto, Stocks and Indices.</li>
         </ul>
-        <p>Being able to go short is what separates trading from simply investing. A falling market is not automatically bad news for a trader — it is just a different direction.</p>
+        <p class="earn-progress-line"><strong data-earn-progress>0 of 4</strong> lessons passed</p>
 
-        <h2 id="own-or-trade">Owning the thing vs trading its price</h2>
-        <p>You can earn from a price move in two broad ways, and the difference matters for cost, risk and what you are allowed to do.</p>
-        <table>
-          <thead><tr><th scope="col"></th><th scope="col">Owning the asset</th><th scope="col">Trading the price (derivatives)</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Examples</strong></td><td>Shares, coins in a wallet, gold bars, ETFs</td><td>CFDs, futures, options, spread bets (UK/Ireland)</td></tr>
-            <tr><td><strong>Go short?</strong></td><td>Not usually</td><td>Yes, as easily as going long</td></tr>
-            <tr><td><strong>Leverage</strong></td><td>None by default</td><td>Usually — which magnifies gains and losses</td></tr>
-            <tr><td><strong>Extra income</strong></td><td>Dividends (shares), staking (some coins)</td><td>None; you may pay overnight financing instead</td></tr>
-            <tr><td><strong>Best for</strong></td><td>Holding for months or years</td><td>Shorter trades in either direction</td></tr>
-          </tbody>
-        </table>
-        <p>Most beginner trading — forex, gold, indices — happens through derivatives, because you cannot easily "own" an index or a currency pair. Stocks and crypto can be traded either way.</p>
-
-        <h2 id="profit-formula">The profit formula</h2>
-        <p>Every trade in every market comes down to this:</p>
-        <blockquote><strong>Profit = (exit price − entry price) × position size − costs</strong><br>For a short trade, flip the first part: (entry − exit).</blockquote>
-        <h3>A worked example</h3>
-        <p>You buy 10 units of something at 100 and sell them at 106. The spread and commission cost you 4 in total.</p>
-        <table>
-          <thead><tr><th scope="col">Step</th><th scope="col" class="num">Amount</th></tr></thead>
-          <tbody>
-            <tr><td>Price move: 106 − 100</td><td class="num">6</td></tr>
-            <tr><td>× position size of 10</td><td class="num">60</td></tr>
-            <tr><td>− costs</td><td class="num">−4</td></tr>
-            <tr><td><strong>Profit</strong></td><td class="num"><strong>56</strong></td></tr>
-          </tbody>
-        </table>
-        <p>If the price had fallen to 94 instead, the same maths gives a loss of 64. Notice that costs make every loss a little bigger and every win a little smaller.</p>
-
-        <h2 id="costs">The costs you pay before you earn</h2>
-        <ul>
-          <li><strong>Spread</strong> — the gap between the buy and sell price. You pay it the moment you open a trade.</li>
-          <li><strong>Commission</strong> — a fee per trade or per lot, common on stocks and "raw spread" accounts.</li>
-          <li><strong>Overnight financing (swap)</strong> — charged or paid for holding a leveraged position past the daily cut-off.</li>
-          <li><strong>Conversion fees</strong> — if the market is priced in a different currency from your account.</li>
-        </ul>
-        <p>Costs are the only part of trading that is certain. The more often you trade, the more they matter.</p>
-
-        <h2 id="leverage">Leverage: the amplifier</h2>
-        <p>Leverage lets you control a large position with a small deposit, called <strong>margin</strong>. With 1:20 leverage, $500 of margin controls a $10,000 position.</p>
-        <ul>
-          <li>A 2% move in your favour on $10,000 is <strong>+$200</strong> — a 40% gain on your $500.</li>
-          <li>A 2% move against you is <strong>−$200</strong> — a 40% loss on your $500.</li>
-        </ul>
-        <p>Leverage does not make a trade better or worse. It only makes the result bigger. That is why the <a href="risk-management.html">1% risk rule</a> comes before any strategy on this site.</p>
-
-        <h2 id="consistency">How traders actually earn over time</h2>
-        <p>No one wins every trade. Traders who earn consistently do it with <strong>positive expectancy</strong>: their average win, times how often they win, is bigger than their average loss, times how often they lose.</p>
-        <table>
-          <thead><tr><th scope="col">Over 10 trades</th><th scope="col" class="num">Result</th></tr></thead>
-          <tbody>
-            <tr><td>4 winners × $200 each</td><td class="num">+$800</td></tr>
-            <tr><td>6 losers × $100 each</td><td class="num">−$600</td></tr>
-            <tr><td><strong>Net, despite losing 60% of trades</strong></td><td class="num"><strong>+$200</strong></td></tr>
-          </tbody>
-        </table>
-        <p>This trader is wrong more often than right and still earns, because they cut losses at $100 and let winners reach $200. That 1:2 risk-to-reward habit is worth more than any indicator.</p>
-
-        <h2 id="honest-numbers">The honest numbers</h2>
-        <p>Most beginners lose money. In the UK and EU, brokers offering CFDs must publish the share of their retail accounts that lose money, and those figures commonly sit somewhere around 60% to 80%. The traders in the minority usually have three things in common: they risk a small, fixed amount per trade, they follow written rules, and they practised on a demo account before risking real money.</p>
-        <p>None of that requires talent. It requires patience — which is exactly what the rest of this course is built to teach.</p>
-
-        <div class="key-takeaways">
-          <h2>Key takeaways</h2>
-          <ul>
-            <li>You earn when the price moves your way between opening and closing a trade — up for a long, down for a short.</li>
-            <li>You can own an asset or trade its price through derivatives; derivatives allow shorting and leverage.</li>
-            <li>Profit = price move × size − costs. Costs are certain; profit is not.</li>
-            <li>Leverage magnifies results in both directions. Size every trade so a loss is small.</li>
-            <li>Consistency comes from positive expectancy, not from winning every trade.</li>
-          </ul>
-        </div>
-
-        <div class="complete-box">
-          <h2>Finished the session?</h2>
-          <p>Mark it complete and choose the market you want to learn first. You can come back and pick another at any time.</p>
-          <button class="btn btn-primary" type="button" data-complete-earn>Mark complete &amp; choose my market</button>
-          <p class="done-msg">✓ Session complete — now pick your market below.</p>
-        </div>
+        <h2 id="lessons">The lessons</h2>
+        <ol class="earn-rows">
+          <li class="earn-row" data-lesson="1">
+            <a href="earn-1-what-trading-is.html">
+              <span class="earn-num">1</span>
+              <span class="earn-row-text"><strong>What Trading Is</strong><span>Know what trading is, how traders earn and how they lose.</span></span>
+              <span class="earn-row-status"><span class="st-passed">✓ Passed</span><span class="st-open">Start</span><span class="st-locked">Locked</span></span>
+            </a>
+          </li>
+          <li class="earn-row" data-lesson="2">
+            <a href="earn-2-buy-and-sell.html">
+              <span class="earn-num">2</span>
+              <span class="earn-row-text"><strong>Buy and Sell</strong><span>Know how you can earn when prices go up and when they go down.</span></span>
+              <span class="earn-row-status"><span class="st-passed">✓ Passed</span><span class="st-open">Start</span><span class="st-locked">Locked</span></span>
+            </a>
+          </li>
+          <li class="earn-row" data-lesson="3">
+            <a href="earn-3-reading-a-chart.html">
+              <span class="earn-num">3</span>
+              <span class="earn-row-text"><strong>Reading a Chart (Basics)</strong><span>Read a candle, a timeframe and a trend.</span></span>
+              <span class="earn-row-status"><span class="st-passed">✓ Passed</span><span class="st-open">Start</span><span class="st-locked">Locked</span></span>
+            </a>
+          </li>
+          <li class="earn-row" data-lesson="4">
+            <a href="earn-4-risk-and-practice.html">
+              <span class="earn-num">4</span>
+              <span class="earn-row-text"><strong>Risk and Practice</strong><span>Protect your money so one bad trade cannot hurt you much.</span></span>
+              <span class="earn-row-status"><span class="st-passed">✓ Passed</span><span class="st-open">Start</span><span class="st-locked">Locked</span></span>
+            </a>
+          </li>
+        </ol>
 
         <h2 id="choose-market">Step 2: choose your market</h2>
-        <p>All five work on the same principle you just learned. They differ in when they trade, how fast they move and what drives them.</p>
-        <table>
-          <thead><tr><th scope="col">Market</th><th scope="col">When it trades</th><th scope="col">How fast it moves</th><th scope="col">Main drivers</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Forex</strong></td><td>24 hours, Mon–Fri</td><td>Low to medium</td><td>Interest rates, central banks, economic data</td></tr>
-            <tr><td><strong>Gold</strong></td><td>Almost 24 hours, Mon–Fri</td><td>Medium</td><td>US dollar, real interest rates, fear and uncertainty</td></tr>
-            <tr><td><strong>Crypto</strong></td><td>24/7, including weekends</td><td>High</td><td>Risk appetite, flows, regulation news</td></tr>
-            <tr><td><strong>Stocks</strong></td><td>Exchange hours on weekdays</td><td>Medium, high around earnings</td><td>Company earnings, guidance, sector news</td></tr>
-            <tr><td><strong>Indices</strong></td><td>Nearly 24 hours, Mon–Fri</td><td>Medium</td><td>Earnings season, interest rates, the economy</td></tr>
-          </tbody>
-        </table>
+        <p class="if-complete-hide">These open when you pass all 4 lessons.</p>
+        <p class="if-complete-show"><strong>All 4 lessons passed.</strong> Pick the market you want to learn first — you can come back for the others any time.</p>
         <div class="market-grid">
-<a class="market-node" data-market="forex" href="../learn.html"><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><strong>Forex</strong><span class="market-go">Start the school →</span></a>
-<a class="market-node" data-market="gold" href="../markets/gold.html"><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18l2.5-6h5L13 18zM11 18l2.5-6h5L21 18zM7 11l2.5-6h5L17 11z"/></svg></span><strong>Gold</strong><span class="market-go">Open guide →</span></a>
-<a class="market-node" data-market="crypto" href="../markets/crypto.html"><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 7.5v9M9.5 8h4a2 2 0 010 4h-4M9.5 12h4.5a2 2 0 010 4H9.5M11 6v1.5M11 16.5V18"/></svg></span><strong>Crypto</strong><span class="market-go">Open guide →</span></a>
-<a class="market-node" data-market="stocks" href="../markets/stocks.html"><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><strong>Stocks</strong><span class="market-go">Open guide →</span></a>
-<a class="market-node" data-market="indices" href="../markets/indices.html"><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M9 20V9M14 20v-7M19 20V5"/><path d="M3 9l5-4 5 4 7-5"/></svg></span><strong>Indices</strong><span class="market-go">Open guide →</span></a>
+<a class="market-node" data-market="forex" data-gated href="../learn.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><strong>Forex</strong></a>
+<a class="market-node" data-market="gold" data-gated href="../markets/gold.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18l2.5-6h5L13 18zM11 18l2.5-6h5L21 18zM7 11l2.5-6h5L17 11z"/></svg></span><strong>Gold</strong></a>
+<a class="market-node" data-market="crypto" data-gated href="../markets/crypto.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 7.5v9M9.5 8h4a2 2 0 010 4h-4M9.5 12h4.5a2 2 0 010 4H9.5M11 6v1.5M11 16.5V18"/></svg></span><strong>Crypto</strong></a>
+<a class="market-node" data-market="stocks" data-gated href="../markets/stocks.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><strong>Stocks</strong></a>
+<a class="market-node" data-market="indices" data-gated href="../markets/indices.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M9 20V9M14 20v-7M19 20V5"/><path d="M3 9l5-4 5 4 7-5"/></svg></span><strong>Indices</strong></a>
         </div>
+        <p class="small muted" style="margin-top:1.5rem;">Progress is saved in this browser only. <a href="#" data-reset-earn>Reset my progress</a></p>
 
         <div class="article-foot">
           <p class="small muted">Educational content only. Nothing here is financial advice. Prices in examples are illustrative, not live quotes. Leveraged trading carries a high risk of loss.</p>
           <div class="pager">
             <a href="../index.html#start-here">
               <span>Back to</span>
-              <strong>Start here</strong>
+              <strong>Home</strong>
             </a>
-            <a href="#choose-market" style="text-align:right;">
-              <span>Step 2</span>
-              <strong>Choose your market →</strong>
+            <a href="earn-1-what-trading-is.html" style="text-align:right;">
+              <span>Begin</span>
+              <strong>Lesson 1: What Trading Is →</strong>
             </a>
           </div>
         </div>
@@ -252,19 +186,13 @@
       <aside class="toc" aria-label="On this page">
         <h2>On this page</h2>
         <ol>
-          <li><a href="#the-idea">Long and short</a></li>
-          <li><a href="#own-or-trade">Own vs trade the price</a></li>
-          <li><a href="#profit-formula">The profit formula</a></li>
-          <li><a href="#costs">The costs</a></li>
-          <li><a href="#leverage">Leverage</a></li>
-          <li><a href="#consistency">Earning over time</a></li>
-          <li><a href="#honest-numbers">The honest numbers</a></li>
+          <li><a href="#lessons">The lessons</a></li>
           <li><a href="#choose-market">Choose your market</a></li>
         </ol>
         <div class="toc-cta">
-          <strong>Step 2 is waiting</strong>
-          <p style="margin-top:.35rem;">Finish this session, then pick forex, gold, crypto, stocks or indices.</p>
-          <a class="btn btn-ghost btn-sm" href="#choose-market">Choose a market</a>
+          <strong>Start with Lesson 1</strong>
+          <p style="margin-top:.35rem;">What trading is, how traders earn and how they lose.</p>
+          <a class="btn btn-ghost btn-sm" href="earn-1-what-trading-is.html">Open Lesson 1</a>
         </div>
       </aside>
     </div>

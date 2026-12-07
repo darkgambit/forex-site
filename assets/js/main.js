@@ -14,24 +14,31 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.getElementById("primary-nav");
-  if (toggle && nav) {
-    const setOpen = (open) => {
-      toggle.setAttribute("aria-expanded", String(open));
-      nav.classList.toggle("is-open", open);
+  /* "Start free course" dropdown: holds the site menu */
+  const ddBtn = document.querySelector(".menu-dd-btn");
+  const ddPanel = document.getElementById("site-menu");
+  if (ddBtn && ddPanel) {
+    const items = () => Array.from(ddPanel.querySelectorAll("a"));
+    const setOpen = (open, focusFirst) => {
+      ddBtn.setAttribute("aria-expanded", String(open));
+      ddPanel.hidden = !open;
+      if (open && focusFirst) items()[0].focus();
     };
-    toggle.addEventListener("click", () => {
-      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    ddBtn.addEventListener("click", () => setOpen(ddBtn.getAttribute("aria-expanded") !== "true"));
+    ddBtn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true, true); }
     });
-    nav.addEventListener("click", (e) => {
-      if (e.target.closest("a")) setOpen(false);
+    ddPanel.addEventListener("keydown", (e) => {
+      const list = items(); const i = list.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
     });
+    ddPanel.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && !ddPanel.hidden) { setOpen(false); ddBtn.focus(); }
     });
     document.addEventListener("click", (e) => {
-      if (!nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+      if (!ddPanel.contains(e.target) && !ddBtn.contains(e.target)) setOpen(false);
     });
   }
 
