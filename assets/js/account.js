@@ -11,7 +11,7 @@
   var SUPABASE_URL = "https://csdplmzwmfdgahvcmmao.supabase.co";
   var SUPABASE_KEY = "sb_publishable_rbUZRummYtVHrrMOj5bZgA__agI20f7"; // publishable: safe in the browser
   var STORAGE_KEY = "sb-csdplmzwmfdgahvcmmao-auth-token";
-  var TOTAL = 4;
+  var TOTAL = 12;
 
   var scriptEl = document.currentScript;
   var base = scriptEl ? scriptEl.src.replace(/assets\/js\/account\.js.*$/, "") : "/";
@@ -54,29 +54,29 @@
 
   function localPassed() {
     var out = [];
-    try { for (var i = 1; i <= TOTAL; i++) if (localStorage.getItem("tfb-earn-l" + i) === "1") out.push(i); } catch (error) {}
+    try { for (var i = 1; i <= TOTAL; i++) if (localStorage.getItem("tfb-f-l" + i) === "1") out.push(i); } catch (error) {}
     return out;
   }
   function writeLocal(list) {
     try {
       for (var i = 1; i <= TOTAL; i++) {
-        if (list.indexOf(i) !== -1) localStorage.setItem("tfb-earn-l" + i, "1");
-        else localStorage.removeItem("tfb-earn-l" + i);
+        if (list.indexOf(i) !== -1) localStorage.setItem("tfb-f-l" + i, "1");
+        else localStorage.removeItem("tfb-f-l" + i);
       }
     } catch (error) {}
     document.dispatchEvent(new CustomEvent("tfb:progress-loaded"));
   }
   function push(list) {
     if (!client || !user) return Promise.resolve();
-    return client.from("course_progress").upsert({ user_id: user.id, passed_lessons: list }).then(function (r) {
+    return client.from("course_progress").upsert({ user_id: user.id, foundation_passed: list }).then(function (r) {
       if (r.error) console.warn("Progress not saved:", r.error.message);
     });
   }
   function syncProgress() {
     if (!client || !user) return;
-    client.from("course_progress").select("passed_lessons").eq("user_id", user.id).maybeSingle().then(function (r) {
+    client.from("course_progress").select("foundation_passed").eq("user_id", user.id).maybeSingle().then(function (r) {
       if (r.error) { console.warn("Progress not loaded:", r.error.message); return; }
-      var remote = (r.data && r.data.passed_lessons) || [];
+      var remote = (r.data && r.data.foundation_passed) || [];
       var merged = localPassed();
       remote.forEach(function (n) { if (merged.indexOf(n) === -1) merged.push(n); });
       merged.sort();

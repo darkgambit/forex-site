@@ -30,7 +30,7 @@
         document.documentElement.setAttribute("data-theme", storedTheme);
       }
     } catch (error) {}
-    try { var d = document.documentElement, n = 0; for (var i = 1; i <= 4; i++) { if (localStorage.getItem("tfb-earn-l" + i) === "1") { d.classList.add("earn-l" + i); n++; } } if (n === 4) d.classList.add("is-earn-complete"); } catch (error) {}
+    try { var d = document.documentElement, n = 0; for (var i = 1; i <= 12; i++) { if (localStorage.getItem("tfb-f-l" + i) === "1") { d.classList.add("earn-l" + i); n++; } } if (n === 12) d.classList.add("is-earn-complete"); } catch (error) {}
   </script>
 <link rel="stylesheet" href="../assets/css/style.css">
 <script type="application/ld+json">
@@ -95,7 +95,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="../index.html">Home</a>
       <span class="sep" aria-hidden="true">/</span>
-      <a href="../index.html#start-here">Start here</a>
+      <a href="../index.html#start-here">Learning path</a>
       <span class="sep" aria-hidden="true">/</span>
       <span aria-current="page">Gold</span>
     </nav>
@@ -105,7 +105,7 @@
     <header class="article-hero">
       <div class="container">
         <div class="article-meta">
-          <span class="chip chip--beginner">Step 2 · Gold guide</span>
+          <span class="chip chip--beginner">Gold · Market basics</span>
           <span>8 min read</span>
           <span class="dot-sep" aria-hidden="true"></span>
           <span>Updated December 2026</span>
@@ -121,8 +121,8 @@
         <div class="gate-lock">
           <span class="gate-icon" aria-hidden="true"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span></span>
           <h2>Locked for now</h2>
-          <p>Market guides open once you pass all 4 lessons of <strong>How to earn from trading</strong>. It takes about 20 minutes.</p>
-          <a class="btn btn-primary" href="../lessons/how-to-earn.html">Go to Step 1</a>
+          <p>Market basics open once you pass all 12 lessons of the <strong>Foundation</strong> course.</p>
+          <a class="btn btn-primary" href="../lessons/foundation.html">Go to the Foundation</a>
         </div>
         <div class="gate-body">
 
@@ -144,7 +144,7 @@
         </ul>
 
         <h2 id="how-earn">How you earn from gold</h2>
-        <p>Exactly as in Step 1: you buy if you expect the price to rise and sell if you expect it to fall. With CFDs, a standard lot of gold is usually <strong>100 ounces</strong>, so each $1 move in the gold price is worth <strong>$100 per standard lot</strong>, or $10 per 0.10 lot. Check your broker's contract size — it varies.</p>
+        <p>Exactly as in the Foundation course: you buy if you expect the price to rise and sell if you expect it to fall. With CFDs, a standard lot of gold is usually <strong>100 ounces</strong>, so each $1 move in the gold price is worth <strong>$100 per standard lot</strong>, or $10 per 0.10 lot. Check your broker's contract size — it varies.</p>
         <h3>A worked example</h3>
         <table>
           <thead><tr><th scope="col">Item</th><th scope="col" class="num">Value</th></tr></thead>
@@ -155,7 +155,7 @@
             <tr><td><strong>Result if the target is hit</strong></td><td class="num"><strong>+$200 before costs</strong></td></tr>
           </tbody>
         </table>
-        <p>That is a 1:2 risk-to-reward trade — the same habit from Step 1. With a $10,000 account, a $100 risk is exactly the <a href="../lessons/risk-management.html">1% risk rule</a>.</p>
+        <p>That is a 1:2 risk-to-reward trade — the same habit from the Foundation course. With a $10,000 account, a $100 risk is exactly the <a href="../lessons/risk-management.html">1% risk rule</a>.</p>
 
         <h2 id="drivers">What moves the gold price</h2>
         <ul>
@@ -211,9 +211,9 @@
         <div class="article-foot">
           <p class="small muted">Educational content only. Nothing here is financial advice. Prices in examples are illustrative, not live quotes. Leveraged trading carries a high risk of loss.</p>
           <div class="pager">
-            <a href="../lessons/how-to-earn.html">
+            <a href="../lessons/foundation.html">
               <span>Back to</span>
-              <strong>How to earn from trading</strong>
+              <strong>Foundation course</strong>
             </a>
             <a href="crypto.html" style="text-align:right;">
               <span>Next</span>
@@ -235,9 +235,9 @@
           <li><a href="#other-markets">Other markets</a></li>
         </ol>
         <div class="toc-cta">
-          <strong>Step 1 comes first</strong>
-          <p style="margin-top:.35rem;">The 4 How to Earn lessons apply to every market.</p>
-          <a class="btn btn-ghost btn-sm" href="../lessons/how-to-earn.html">How to earn from trading</a>
+          <strong>Foundation comes first</strong>
+          <p style="margin-top:.35rem;">The 12 Foundation lessons apply to every market.</p>
+          <a class="btn btn-ghost btn-sm" href="../lessons/foundation.html">Foundation course</a>
         </div>
       </aside>
     </div>
@@ -269,7 +269,7 @@
     <div class="footer-col">
       <h3>Learn</h3>
       <ul>
-        <li><a href="../lessons/how-to-earn.html">How to earn from trading</a></li>
+        <li><a href="../lessons/foundation.html">Foundation course</a></li>
         <li><a href="../learn.html">Full curriculum</a></li>
         <li><a href="../lessons/what-is-forex.html">What is forex?</a></li>
         <li><a href="../lessons/currency-pairs.html">Currency pairs</a></li>
@@ -309,7 +309,7 @@
 
 <script src="../assets/js/affiliates.js"></script>
 <script src="../assets/js/main.js"></script>
-<script src="../assets/js/path.js"></script>
 <script src="../assets/js/account.js"></script>
+<script src="../assets/js/path.js"></script>
 </body>
 </html>

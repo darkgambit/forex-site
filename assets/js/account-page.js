@@ -37,8 +37,8 @@
 
   function paintProgress() {
     var n = 0;
-    try { for (var i = 1; i <= 4; i++) if (localStorage.getItem("tfb-earn-l" + i) === "1") n++; } catch (error) {}
-    page.querySelectorAll("[data-earn-progress]").forEach(function (el) { el.textContent = n + " of 4"; });
+    try { for (var i = 1; i <= 12; i++) if (localStorage.getItem("tfb-f-l" + i) === "1") n++; } catch (error) {}
+    page.querySelectorAll("[data-earn-progress]").forEach(function (el) { el.textContent = n + " of 12"; });
   }
   document.addEventListener("tfb:progress-loaded", paintProgress);
 
@@ -180,7 +180,7 @@
         return client.auth.signOut({ scope: "local" });
       });
     }).then(function () {
-      try { for (var i = 1; i <= 4; i++) localStorage.removeItem("tfb-earn-l" + i); } catch (error) {}
+      try { for (var i = 1; i <= 12; i++) localStorage.removeItem("tfb-f-l" + i); } catch (error) {}
       msg(box, "Your account has been deleted.", "ok");
       setTimeout(function () { location.href = "index.html"; }, 1500);
     }).catch(function (error) {

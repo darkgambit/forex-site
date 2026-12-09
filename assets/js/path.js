@@ -1,14 +1,14 @@
-/* TradingForBeginners — Step 1 "How to earn from trading".
-   Four lessons, each ending with a quiz: 3 questions drawn at random from
+/* TradingForBeginners — the Foundation course.
+   Twelve lessons, each ending with a quiz: 3 questions drawn at random from
    the lesson's bank, pass with 2 of 3. Passing lesson N unlocks lesson N+1;
-   passing all four unlocks the five market guides.
+   passing all twelve unlocks the five market guides.
    Progress lives in this browser only (localStorage). */
 (function () {
   "use strict";
 
-  var TOTAL = 4, PASS_MARK = 2, PER_QUIZ = 3;
+  var TOTAL = 12, PASS_MARK = 2, PER_QUIZ = 3;
   var root = document.documentElement;
-  var key = function (n) { return "tfb-earn-l" + n; };
+  var key = function (n) { return "tfb-f-l" + n; };
 
   function passed(n) {
     try { return localStorage.getItem(key(n)) === "1"; } catch (error) { return false; }
@@ -47,7 +47,7 @@
     if (gated && count() < TOTAL) {
       event.preventDefault();
       var here = location.pathname.indexOf("/lessons/") !== -1 || location.pathname.indexOf("/markets/") !== -1 ? "../" : "";
-      location.href = here + "lessons/how-to-earn.html?locked=1";
+      location.href = here + "lessons/foundation.html?locked=1";
       return;
     }
     var next = event.target.closest(".pager-next[data-requires]");
@@ -60,7 +60,7 @@
     var reset = event.target.closest("[data-reset-earn]");
     if (reset) {
       event.preventDefault();
-      if (!window.confirm("Reset your How to Earn progress in this browser?")) return;
+      if (!window.confirm("Reset your Foundation progress in this browser?")) return;
       try { for (var i = 1; i <= TOTAL; i++) localStorage.removeItem(key(i)); } catch (error) {}
       apply();
       changed();
