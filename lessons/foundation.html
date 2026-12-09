@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foundation: The Free Beginner Trading Course | TradingForBeginners</title>
 <meta name="description" content="The required starting point: 12 short lessons in 4 modules, each with a quiz. Learn how trading works, orders, costs, leverage and risk, then unlock five markets.">
@@ -23,16 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <script>
-    try {
-      var storedTheme = localStorage.getItem("theme");
-      if (storedTheme === "dark" || storedTheme === "light") {
-        document.documentElement.setAttribute("data-theme", storedTheme);
-      }
-    } catch (error) {}
-    try { var d = document.documentElement, n = 0; for (var i = 1; i <= 12; i++) { if (localStorage.getItem("tfb-f-l" + i) === "1") { d.classList.add("earn-l" + i); n++; } } if (n === 12) d.classList.add("is-earn-complete"); } catch (error) {}
-  </script>
+<script src="../assets/js/boot.js"></script>
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/inline.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -238,7 +232,7 @@
 <a class="market-node" data-market="stocks" data-gated href="../markets/stocks.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span><strong>Stocks</strong></a>
 <a class="market-node" data-market="indices" data-gated href="../markets/indices.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M9 20V9M14 20v-7M19 20V5"/><path d="M3 9l5-4 5 4 7-5"/></svg></span><strong>Indices</strong></a>
         </div>
-        <p class="small muted" style="margin-top:1.5rem;">Progress is saved in this browser. <a href="../account.html#register">Register</a> to keep it on any device. <a href="#" data-reset-earn>Reset my progress</a></p>
+        <p class="small muted u-292a36">Progress is saved in this browser. <a href="../account.html#register">Register</a> to keep it on any device. <a href="#" data-reset-earn>Reset my progress</a></p>
 
         <div class="article-foot">
           <p class="small muted">Educational content only. Nothing here is financial advice. Prices in examples are illustrative, not live quotes. Leveraged trading carries a high risk of loss.</p>
@@ -247,7 +241,7 @@
               <span>Back to</span>
               <strong>Learning path</strong>
             </a>
-            <a href="foundation-01-what-is-trading.html" style="text-align:right;">
+            <a href="foundation-01-what-is-trading.html" class="u-efc8e2">
               <span>Begin</span>
               <strong>Lesson 1: What is trading? →</strong>
             </a>
@@ -266,7 +260,7 @@
         </ol>
         <div class="toc-cta">
           <strong>Start with Lesson 1</strong>
-          <p style="margin-top:.35rem;">What trading is, and what a CFD is.</p>
+          <p class="u-801ac5">What trading is, and what a CFD is.</p>
           <a class="btn btn-ghost btn-sm" href="foundation-01-what-is-trading.html">Open Lesson 1</a>
         </div>
       </aside>

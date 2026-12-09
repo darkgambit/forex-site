@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TradingForBeginners — Learn Forex Trading From Zero, Free</title>
 <meta name="description" content="A free, structured forex trading course for complete beginners. Learn currency pairs, charts, risk management and how to choose a regulated broker — step by step, zero to pro.">
@@ -23,16 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <script>
-    try {
-      var storedTheme = localStorage.getItem("theme");
-      if (storedTheme === "dark" || storedTheme === "light") {
-        document.documentElement.setAttribute("data-theme", storedTheme);
-      }
-    } catch (error) {}
-    try { var d = document.documentElement, n = 0; for (var i = 1; i <= 12; i++) { if (localStorage.getItem("tfb-f-l" + i) === "1") { d.classList.add("earn-l" + i); n++; } } if (n === 12) d.classList.add("is-earn-complete"); } catch (error) {}
-  </script>
+<script src="assets/js/boot.js"></script>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/inline.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -453,8 +447,8 @@
     <div class="container calc">
       <div>
         <span class="kicker">Risk toolkit</span>
-        <h2 class="mt-1" style="font-size: var(--step-3); letter-spacing: -0.03em;">Size the trade before you take it.</h2>
-        <p class="muted mt-2" style="max-width: 46ch;">Most beginners ask “how much can I make?”. Professionals ask “how much can I lose?”. Enter four numbers and this calculator tells you the largest position your risk limit allows.</p>
+        <h2 class="mt-1 u-2128fc">Size the trade before you take it.</h2>
+        <p class="muted mt-2 u-603124">Most beginners ask “how much can I make?”. Professionals ask “how much can I lose?”. Enter four numbers and this calculator tells you the largest position your risk limit allows.</p>
 
         <div class="callout callout--tip mt-3">
           <strong>The rule:</strong> risk a fixed 1% of your account per trade. Ten losing trades in a row then costs about 10% — painful, but survivable. At 10% risk per trade, the same streak cuts your account by two thirds.
@@ -500,7 +494,7 @@
           </div>
         </div>
 
-        <p class="small" data-calc-error hidden style="color: var(--danger); margin-top: .7rem;" role="alert"></p>
+        <p class="small u-b8aad4" data-calc-error hidden role="alert"></p>
 
         <div class="calc-out">
           <div>

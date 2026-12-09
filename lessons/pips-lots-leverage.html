@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pips, Lots and Leverage Explained With Examples | TradingForBeginners</title>
 <meta name="description" content="What a pip is, how lot size changes its value, how leverage and margin work, and why a high leverage ratio is not the same as high risk.">
@@ -23,15 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <script>
-    try {
-      var storedTheme = localStorage.getItem("theme");
-      if (storedTheme === "dark" || storedTheme === "light") {
-        document.documentElement.setAttribute("data-theme", storedTheme);
-      }
-    } catch (error) {}
-  </script>
+<script src="../assets/js/boot.js"></script>
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/inline.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -199,7 +194,7 @@
           <div class="viz-meters">
             <div>
               <div class="viz-meter-label"><span>Margin locked by one standard lot ($100,000)</span><strong data-margin>$1,000</strong></div>
-              <div class="viz-bar" data-margin-bar role="progressbar" aria-label="Margin as a share of your balance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span data-margin-fill style="width:100%"></span></div>
+              <div class="viz-bar" data-margin-bar role="progressbar" aria-label="Margin as a share of your balance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span data-margin-fill class="u-0bf2f8"></span></div>
             </div>
           </div>
 
@@ -255,7 +250,7 @@
               <span>Previous · 1.2</span>
               <strong>← Currency pairs, decoded</strong>
             </a>
-            <a href="risk-management.html" style="text-align:right;">
+            <a href="risk-management.html" class="u-efc8e2">
               <span>Next · Level 2.1</span>
               <strong>The 1% rule →</strong>
             </a>
@@ -274,7 +269,7 @@
         </ol>
         <div class="toc-cta">
           <strong>Try the calculator</strong>
-          <p style="margin-top:.35rem;">Enter your balance, stop and risk to get the position size instantly.</p>
+          <p class="u-801ac5">Enter your balance, stop and risk to get the position size instantly.</p>
           <a class="btn btn-ghost btn-sm" href="../index.html#risk">Open calculator</a>
         </div>
       </aside>

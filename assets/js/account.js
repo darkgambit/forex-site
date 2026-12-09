@@ -1,5 +1,5 @@
 /* TradingForBeginners — optional accounts.
-   Registration is never required. Visitors who want their Step 1 progress
+   Registration is never required. Visitors who want their Foundation progress
    kept across devices can register; passwords go straight to Supabase Auth
    (hashed there, never stored or seen by this site). Progress is stored in
    one row per user, protected by row-level security so each user can only
@@ -26,12 +26,26 @@
     return /[?&]code=/.test(location.search) || /type=(recovery|signup)|access_token=|error_description=/.test(location.hash + location.search);
   }
 
+  // Trusted Types: the CSP lets scripts be loaded by URL only through this
+  // policy, and the policy accepts only our own vendored Supabase library.
+  var ttPolicy = null;
+  if (window.trustedTypes && window.trustedTypes.createPolicy) {
+    ttPolicy = window.trustedTypes.createPolicy("tfb", {
+      createScriptURL: function (url) {
+        var u = new URL(url, location.href);
+        if (u.origin === location.origin && /\/assets\/vendor\/supabase-[\d.]+\.js$/.test(u.pathname)) return u.href;
+        throw new TypeError("Blocked script URL: " + url);
+      }
+    });
+  }
+  function scriptUrl(url) { return ttPolicy ? ttPolicy.createScriptURL(url) : url; }
+
   function load() {
     if (client) return Promise.resolve(client);
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = base + "assets/vendor/supabase-2.120.0.js";
+      s.src = scriptUrl(base + "assets/vendor/supabase-2.120.0.js");
       s.onload = function () {
         client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
           auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
