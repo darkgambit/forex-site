@@ -54,20 +54,20 @@
   var launcher = el("button", "tutor-launch");
   launcher.type = "button";
   launcher.setAttribute("aria-haspopup", "dialog");
-  launcher.append(icon(ICON_CHAT, 20), el("span", "tutor-launch-label", "Ask the tutor"));
+  launcher.append(icon(ICON_CHAT, 20), el("span", "tutor-launch-label", "Ask Pip"));
 
   var dialog = el("dialog", "tutor");
   dialog.setAttribute("aria-labelledby", "tutor-title");
 
   var head = el("div", "tutor-head");
   var titles = el("div", "tutor-titles");
-  var title = el("h2", "tutor-title", "Lesson tutor");
+  var title = el("h2", "tutor-title", "Pip");
   title.id = "tutor-title";
-  var sub = el("p", "tutor-sub", "Answers come only from the 12 Foundation lessons.");
+  var sub = el("p", "tutor-sub", "Your lesson tutor. Answers come only from the 12 Foundation lessons.");
   titles.append(title, sub);
   var close = el("button", "tutor-close");
   close.type = "button";
-  close.setAttribute("aria-label", "Close the tutor");
+  close.setAttribute("aria-label", "Close Pip");
   close.appendChild(icon(ICON_CLOSE, 18));
   head.append(titles, close);
 
@@ -76,7 +76,7 @@
   log.setAttribute("aria-live", "polite");
 
   var gate = el("div", "tutor-gate");
-  var gateText = el("p", null, "The tutor is free for registered students. Log in or create a free account to ask questions about the lessons.");
+  var gateText = el("p", null, "Pip is free for registered students. Log in or create a free account to ask Pip about the lessons.");
   var gateActions = el("div", "tutor-gate-actions");
   var login = el("a", "btn btn-primary", "Log in");
   login.href = window.TFBAccount.accountUrl + "#login";
@@ -140,8 +140,8 @@
   function renderEmpty() {
     var hello = el("div", "tutor-msg tutor-msg--ai");
     hello.appendChild(el("p", null, lessonTitle
-      ? "Hi! Ask me anything about this lesson, \u201c" + lessonTitle.replace(/^Lesson \d+:\s*/, "") + "\u201d, or any other Foundation lesson."
-      : "Hi! Ask me anything about the Foundation lessons. I answer only from the course, so you can trust it matches what you learn here."));
+      ? "Hi, I'm Pip! Ask me anything about this lesson, \u201c" + lessonTitle.replace(/^Lesson \d+:\s*/, "") + "\u201d, or any other Foundation lesson."
+      : "Hi, I'm Pip! Ask me anything about the Foundation lessons. I answer only from the course, so you can trust it matches what you learn here."));
     log.appendChild(hello);
     var chips = el("div", "tutor-starters");
     STARTERS.forEach(function (q) {
@@ -191,13 +191,13 @@
     input.value = "";
     fit();
     var typing = el("div", "tutor-msg tutor-msg--ai tutor-typing");
-    typing.setAttribute("aria-label", "The tutor is writing");
+    typing.setAttribute("aria-label", "Pip is writing");
     typing.append(el("span"), el("span"), el("span"));
     log.appendChild(typing);
     log.scrollTop = log.scrollHeight;
 
     getSession().then(function (session) {
-      if (!session) { setSignedIn(false); throw new Error("Please log in to ask the tutor."); }
+      if (!session) { setSignedIn(false); throw new Error("Please log in to ask Pip."); }
       return fetch(FN_URL, {
         method: "POST",
         headers: {
@@ -209,7 +209,7 @@
       });
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
-        if (!res.ok || !data.reply) throw Object.assign(new Error(data.error || "The tutor didn't answer. Please ask again in a moment."), { left: data.left });
+        if (!res.ok || !data.reply) throw Object.assign(new Error(data.error || "Pip didn't answer. Please ask again in a moment."), { left: data.left });
         return data;
       });
     }).then(function (data) {

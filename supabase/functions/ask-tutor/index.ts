@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
 
   const auth = req.headers.get("Authorization") ?? "";
   const token = auth.replace(/^Bearer\s+/i, "");
-  if (!token) return json(401, { error: "Please log in to ask the tutor." });
+  if (!token) return json(401, { error: "Please log in to ask Pip." });
 
   let body: { question?: unknown; lesson?: unknown };
   try { body = await req.json(); } catch { return json(400, { error: "Send your question as JSON." }); }
@@ -45,15 +45,15 @@ Deno.serve(async (req) => {
     global: { headers: { Authorization: `Bearer ${token}` } },
   });
   const { data: who, error: whoError } = await db.auth.getUser(token);
-  if (whoError || !who.user) return json(401, { error: "Please log in to ask the tutor." });
+  if (whoError || !who.user) return json(401, { error: "Please log in to ask Pip." });
 
   const { data: left, error: limitError } = await db.rpc("use_tutor_question", { daily_limit: DAILY_LIMIT });
   if (limitError) {
     console.error("limit check failed", limitError.message);
-    return json(500, { error: "The tutor is unavailable right now. Try again later." });
+    return json(500, { error: "Pip is unavailable right now. Try again later." });
   }
   if (left === -1) {
-    return json(429, { error: `You've asked ${DAILY_LIMIT} questions today. The tutor resets at 00:00 GMT.`, left: 0 });
+    return json(429, { error: `You've asked ${DAILY_LIMIT} questions today. Pip resets at 00:00 GMT.`, left: 0 });
   }
 
   const url = Deno.env.get("N8N_TUTOR_URL") ?? N8N_URL;
@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
   }
   if (!url || !key) {
     console.error("tutor secrets missing");
-    return json(500, { error: "The tutor is unavailable right now. Try again later." });
+    return json(500, { error: "Pip is unavailable right now. Try again later." });
   }
 
   try {
@@ -85,6 +85,6 @@ Deno.serve(async (req) => {
     return json(200, { reply, left });
   } catch (error) {
     console.error("tutor call failed", (error as Error).message);
-    return json(502, { error: "The tutor didn't answer. Please ask again in a moment.", left });
+    return json(502, { error: "Pip didn't answer. Please ask again in a moment.", left });
   }
 });
