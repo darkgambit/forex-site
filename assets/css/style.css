@@ -2973,73 +2973,6 @@ html[data-theme="dark"] .flow-hero, html[data-theme="dark"] .page-head, html[dat
 html[data-theme="dark"] .site-header, html[data-theme="dark"] .site-header.is-stuck { background: rgb(18 26 38 / 0.88); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-header { background: rgb(18 26 38 / 0.88); } }
 
-/* ------------------------------------------------ Market cards (fanned) */
-.markets-fan { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 6vw, 4.5rem); overflow: clip; }
-.markets-fan-head { max-width: 40rem; margin: 0 auto clamp(2rem, 5vw, 3.5rem); text-align: center; }
-.markets-fan-head h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -0.02em; text-wrap: balance; }
-.markets-fan-head p { color: var(--ink-2); margin-top: 0.6rem; text-wrap: pretty; }
-
-.mcards { display: flex; justify-content: center; padding-block: 1rem 2rem; }
-.mcard {
-  --rot: 0deg; --ty: 0px; --fx: 0px;
-  position: relative; isolation: isolate; overflow: hidden;
-  flex: 0 0 auto; width: 14rem; aspect-ratio: 4 / 5; margin-inline: -0.35rem;
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem;
-  padding: 1.3rem 1.3rem 1.5rem; border-radius: 22px;
-  color: #fff; text-decoration: none;
-  background: var(--mc); box-shadow: 0 18px 40px -18px var(--mc-shadow), 0 2px 6px rgb(0 0 0 / 0.08);
-  transform: translateY(var(--ty)) rotate(var(--rot));
-  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
-}
-.mcard:nth-child(1) { --rot: -8deg; --ty: 26px; --fx: 27rem; z-index: 1; }
-.mcard:nth-child(2) { --rot: -4deg; --ty: 6px;  --fx: 13.5rem; z-index: 2; }
-.mcard:nth-child(3) { --rot: 0deg;  --ty: 0px;  --fx: 0rem;  z-index: 3; }
-.mcard:nth-child(4) { --rot: 4deg;  --ty: 6px;  --fx: -13.5rem; z-index: 2; }
-.mcard:nth-child(5) { --rot: 8deg;  --ty: 26px; --fx: -27rem; z-index: 1; }
-.mcard:hover, .mcard:focus-visible { transform: translateY(calc(var(--ty) - 14px)) rotate(calc(var(--rot) * 0.4)); z-index: 5; box-shadow: 0 28px 50px -20px var(--mc-shadow), 0 2px 8px rgb(0 0 0 / 0.1); }
-.mcard:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
-
-.mcard--forex   { --mc: #3a6ee8; --mc-shadow: rgb(58 110 232 / .7); }
-.mcard--gold    { --mc: #f4b520; --mc-shadow: rgb(214 150 10 / .7); color: #2a1f05; }
-.mcard--crypto  { --mc: #f2603c; --mc-shadow: rgb(242 96 60 / .7); }
-.mcard--stocks  { --mc: #12a06c; --mc-shadow: rgb(18 160 108 / .7); }
-.mcard--indices { --mc: #1c1b2e; --mc-shadow: rgb(28 27 46 / .8); }
-
-.mcard-art { position: absolute; z-index: -1; top: -8%; right: -22%; width: 78%; opacity: 0.22; }
-.mcard-icon { position: absolute; top: 1.2rem; left: 1.2rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 12px; background: rgb(255 255 255 / 0.18); }
-.mcard--gold .mcard-icon { background: rgb(255 255 255 / 0.35); }
-.mcard-icon svg { width: 1.3rem; height: 1.3rem; }
-.mcard-state { position: absolute; top: 1.35rem; right: 1.2rem; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgb(0 0 0 / 0.18); }
-.mcard-state svg { width: 0.75rem; height: 0.75rem; margin-right: 0.3rem; vertical-align: -0.08rem; }
-.mcard-state .if-open { display: none; }
-.is-earn-complete .mcard-state .if-open { display: inline; }
-.is-earn-complete .mcard-state .if-locked { display: none; }
-.mcard-name { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
-.mcard-text { font-size: 0.92rem; line-height: 1.45; opacity: 0.92; }
-
-/* One orchestrated moment: the deck fans out as it scrolls into view */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .mcard { animation: mcard-fan linear both; animation-timeline: view(); animation-range: entry 15% cover 40%; }
-    .mcard:hover, .mcard:focus-visible { animation-play-state: paused; }
-  }
-}
-@keyframes mcard-fan {
-  from { transform: translateX(var(--fx)) translateY(40px) rotate(0deg) scale(0.94); }
-  to   { transform: translateY(var(--ty)) rotate(var(--rot)); }
-}
-
-@media (max-width: 1180px) { .mcard { width: 12.4rem; margin-inline: -0.3rem; } .mcard-name { font-size: 1.5rem; } .mcard-text { font-size: 0.86rem; } }
-@media (max-width: 1040px) {
-  .mcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; padding: 0; }
-  .mcard, .mcard:nth-child(n) { width: auto; margin: 0; aspect-ratio: auto; min-height: 12.5rem; transform: none; animation: none; }
-  .mcard:nth-child(5) { grid-column: 1 / -1; min-height: 10rem; }
-  .mcard:hover { transform: translateY(-4px); }
-}
-@media (max-width: 420px) { .mcards { grid-template-columns: 1fr; } .mcard:nth-child(5) { grid-column: auto; } }
-html[data-theme="dark"] .mcard--indices { box-shadow: inset 0 0 0 1px #34465f, 0 18px 40px -18px #000; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mcard--indices { box-shadow: inset 0 0 0 1px #34465f, 0 18px 40px -18px #000; } }
-
 /* --------------------------------------------- Split secondary button */
 .btn-split { display: inline-flex; gap: 3px; text-decoration: none; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .btn-split-label, .btn-split-arrow { display: inline-flex; align-items: center; min-height: 2.75rem; background: var(--surface-3); transition: background 0.2s ease; }
@@ -3080,10 +3013,93 @@ details.faq .faq-body { padding: 0 0.25rem 1.2rem; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
 details.faq[open] { border-left: 0; box-shadow: none; background: none; }
-.mcard-state { display: inline-flex; align-items: center; white-space: nowrap; }
-.mcard-state .if-locked { display: inline-flex; align-items: center; }
-.is-earn-complete .mcard-state .if-locked { display: none; }
 .cta-band .cta-actions .btn { margin-top: 0; }
 .btn-split-label, .btn-split-arrow { min-height: 3rem; }
 .btn-split-arrow { width: 3rem; }
-@media (max-width: 420px) { .mcard, .mcard:nth-child(n) { min-height: 9.5rem; } }
+
+/* --------------------------------------- Guided path: lit connectors */
+/* Each row's incoming lines use --in-c, outgoing lines --out-c. */
+.flow-hero { --path-c: #a9a3f2; --bead: var(--violet); --here-c: #12a06c; }
+.flow-row {
+  --in-c: var(--line-c); --out-c: var(--line-c);
+  background:
+    linear-gradient(var(--in-c), var(--in-c)) 50% 0 / 2px var(--drop) no-repeat,
+    linear-gradient(var(--out-c), var(--out-c)) 50% 100% / 2px var(--drop) no-repeat;
+}
+.flow-row::before { background: var(--in-c); }
+.flow-row::after { background: var(--out-c); }
+.flow-row .flow-node::before {
+  background:
+    linear-gradient(var(--in-c), var(--in-c)) 50% 0 / 2px calc(100% - 6px) no-repeat,
+    conic-gradient(from -30deg at 50% 100%, var(--in-c) 0 60deg, transparent 0) 50% 100% / 10px 7px no-repeat;
+}
+.flow-row .flow-node::after { background: linear-gradient(var(--out-c), var(--out-c)) 50% 0 / 2px 100% no-repeat; }
+
+/* Where you are now: Foundation until all 12 are passed */
+.flow-here {
+  position: absolute; top: 0; left: 50%; translate: -50% -55%;
+  padding: 0.18rem 0.6rem; border-radius: 999px; white-space: nowrap;
+  background: var(--here-c); color: #fff !important; font-size: 0.72rem !important; font-weight: 700 !important;
+}
+.is-earn-complete .flow-here { display: none; }
+html:not(.is-earn-complete) .flow-root { border-color: var(--here-c); }
+
+/* Foundation done: the lines into the five markets light up */
+.is-earn-complete .flow-markets { --in-c: var(--path-c); }
+.is-earn-complete .flow-markets .flow-node { border-color: var(--violet); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.is-earn-complete) .flow-root { animation: path-ring-here 2.6s ease-out infinite; }
+
+  .is-earn-complete .flow-markets {
+    background:
+      linear-gradient(var(--bead), var(--bead)) 50% -14px / 4px 16px no-repeat,
+      linear-gradient(var(--in-c), var(--in-c)) 50% 0 / 3px var(--drop) no-repeat,
+      linear-gradient(var(--out-c), var(--out-c)) 50% 100% / 2px var(--drop) no-repeat;
+    animation: path-stub 2.6s linear infinite;
+  }
+  .is-earn-complete .flow-markets::before {
+    background:
+      linear-gradient(var(--bead), var(--bead)) -40px 0 / 28px 100% no-repeat,
+      linear-gradient(var(--bead), var(--bead)) -40px 0 / 28px 100% no-repeat,
+      var(--in-c);
+    animation: path-bus 2.6s linear infinite;
+    height: 3px;
+  }
+  .is-earn-complete .flow-markets .flow-node::before {
+    background:
+      linear-gradient(var(--bead), var(--bead)) 50% -14px / 4px 16px no-repeat,
+      linear-gradient(var(--in-c), var(--in-c)) 50% 0 / 3px calc(100% - 6px) no-repeat,
+      conic-gradient(from -30deg at 50% 100%, var(--in-c) 0 60deg, transparent 0) 50% 100% / 10px 7px no-repeat;
+    animation: path-drop 2.6s linear infinite;
+  }
+  .is-earn-complete .flow-markets .flow-node:not(:hover) { animation: path-ring-next 2.6s ease-out infinite; }
+}
+
+@keyframes path-stub {
+  0%   { background-position: 50% -18px, 50% 0, 50% 100%; }
+  24%  { background-position: 50% var(--drop), 50% 0, 50% 100%; }
+  24.01%, 100% { background-position: 50% -18px, 50% 0, 50% 100%; }
+}
+@keyframes path-bus {
+  0%, 24% { background-position: -40px 0, -40px 0, 0 0; }
+  24.01%  { background-position: 50% 0, 50% 0, 0 0; }
+  58%     { background-position: 0% 0, 100% 0, 0 0; }
+  58.01%, 100% { background-position: -40px 0, -40px 0, 0 0; }
+}
+@keyframes path-drop {
+  0%, 58% { background-position: 50% -18px, 50% 0, 50% 100%; }
+  84%     { background-position: 50% var(--drop), 50% 0, 50% 100%; }
+  84.01%, 100% { background-position: 50% -18px, 50% 0, 50% 100%; }
+}
+@keyframes path-ring-next {
+  0%, 82% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--violet) 45%, transparent); }
+  100%    { box-shadow: 0 0 0 10px transparent; }
+}
+@keyframes path-ring-here {
+  0%   { box-shadow: 0 0 0 0 color-mix(in oklch, var(--here-c) 45%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 12px transparent; }
+}
+
+html[data-theme="dark"] .flow-hero { --path-c: #4a4590; --here-c: #2fbf88; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .flow-hero { --path-c: #4a4590; --here-c: #2fbf88; } }

@@ -121,12 +121,12 @@
     <div class="container">
       <div class="flow">
         <a class="flow-node flow-shared flow-root" href="lessons/foundation.html">
-          <strong>1. Foundation</strong>
+          <span class="flow-here" aria-hidden="true">Start here</span><strong>1. Foundation</strong>
           <span>Earn, orders, risk warning</span>
           <span class="flow-prog"><b data-earn-progress>0 of 12</b> lessons passed<span class="flow-done"> · Complete ✓</span></span>
         </a>
 
-        <div class="flow-row flow-split" role="group" aria-label="Market basics: unlocks after the Foundation">
+        <div class="flow-row flow-split flow-markets" role="group" aria-label="Market basics: unlocks after the Foundation">
           <a class="flow-node flow-market" data-gated href="learn.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><strong>Forex</strong><span>Market basics</span></a>
           <a class="flow-node flow-market" data-gated href="markets/gold.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><strong>Gold</strong><span>Market basics</span></a>
           <a class="flow-node flow-market" data-gated href="markets/crypto.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><strong>Crypto</strong><span>Market basics</span></a>
@@ -170,52 +170,6 @@
     </div>
   </section>
 
-
-  <section class="section markets-fan" aria-labelledby="markets-title">
-    <div class="container">
-      <div class="markets-fan-head">
-        <h2 id="markets-title">Then pick your market</h2>
-        <p>Pass the 12 Foundation lessons and all five open. Start with one; you can add the others later.</p>
-      </div>
-      <div class="mcards">
-        <a class="mcard mcard--forex" data-gated href="learn.html">
-          <svg class="mcard-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>
-          <span class="mcard-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></span>
-          <span class="mcard-state"><span class="if-locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Locked</span><span class="if-open">Open</span></span>
-          <strong class="mcard-name">Forex</strong>
-          <span class="mcard-text">Currency pairs like EUR/USD. Open 24 hours, five days a week.</span>
-        </a>
-        <a class="mcard mcard--gold" data-gated href="markets/gold.html">
-          <svg class="mcard-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18l-3.5-8h-11z"/><path d="M8 11l1.5-5h5L16 11"/></svg>
-          <span class="mcard-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18l-3.5-8h-11z"/><path d="M8 11l1.5-5h5L16 11"/></svg></span>
-          <span class="mcard-state"><span class="if-locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Locked</span><span class="if-open">Open</span></span>
-          <strong class="mcard-name">Gold</strong>
-          <span class="mcard-text">XAU/USD. Moves with interest rates, the dollar and fear.</span>
-        </a>
-        <a class="mcard mcard--crypto" data-gated href="markets/crypto.html">
-          <svg class="mcard-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4z"/><path d="M12 8v8M8.5 10l3.5-2 3.5 2v4L12 16l-3.5-2z"/></svg>
-          <span class="mcard-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4z"/><path d="M12 8v8M8.5 10l3.5-2 3.5 2v4L12 16l-3.5-2z"/></svg></span>
-          <span class="mcard-state"><span class="if-locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Locked</span><span class="if-open">Open</span></span>
-          <strong class="mcard-name">Crypto</strong>
-          <span class="mcard-text">Bitcoin and other coins. Trades every day and swings hard.</span>
-        </a>
-        <a class="mcard mcard--stocks" data-gated href="markets/stocks.html">
-          <svg class="mcard-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4v3M6.5 16v4M18 7v3M18 16v3M12.2 3v3M12.2 14v4"/><rect x="5" y="7" width="3" height="9"/><rect x="10.7" y="6" width="3" height="8"/><rect x="16.5" y="10" width="3" height="6"/></svg>
-          <span class="mcard-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4v3M6.5 16v4M18 7v3M18 16v3M12.2 3v3M12.2 14v4"/><rect x="5" y="7" width="3" height="9"/><rect x="10.7" y="6" width="3" height="8"/><rect x="16.5" y="10" width="3" height="6"/></svg></span>
-          <span class="mcard-state"><span class="if-locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Locked</span><span class="if-open">Open</span></span>
-          <strong class="mcard-name">Stocks</strong>
-          <span class="mcard-text">Shares in one company. Earnings reports drive the big moves.</span>
-        </a>
-        <a class="mcard mcard--indices" data-gated href="markets/indices.html">
-          <svg class="mcard-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>
-          <span class="mcard-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></span>
-          <span class="mcard-state"><span class="if-locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Locked</span><span class="if-open">Open</span></span>
-          <strong class="mcard-name">Indices</strong>
-          <span class="mcard-text">A basket like the S&amp;P 500. One trade on a whole market.</span>
-        </a>
-      </div>
-    </div>
-  </section>
 
   <section class="section section--tight">
     <div class="container">
