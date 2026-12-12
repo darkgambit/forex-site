@@ -3006,12 +3006,30 @@ details.faq .faq-body { padding: 0 0.25rem 1.2rem; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .site-header { view-transition-name: site-header; }
-  ::view-transition-old(root) { animation: 140ms ease-out both vt-out; }
-  ::view-transition-new(root) { animation: 280ms cubic-bezier(.2,.8,.2,1) 40ms both vt-in; }
+  main { view-transition-name: page; }
   ::view-transition-group(site-header) { animation: none; }
+  ::view-transition-group(page) { animation-duration: 0s; }
+  ::view-transition-old(root) { animation: 150ms ease-in both vt-fade; }
+  ::view-transition-new(root) { animation: 300ms ease-out 140ms both vt-fade-in; }
+
+  /* default: the old page sinks away, the new one rises in */
+  ::view-transition-old(page) { animation: 170ms cubic-bezier(.4,0,1,1) both vt-sink; }
+  ::view-transition-new(page) { animation: 420ms cubic-bezier(.2,.8,.2,1) 150ms both vt-rise; }
+
+  /* lesson to lesson: slide like turning a page */
+  html:active-view-transition-type(forward)::view-transition-old(page)  { animation: 180ms cubic-bezier(.4,0,1,1) both vt-out-left; }
+  html:active-view-transition-type(forward)::view-transition-new(page)  { animation: 400ms cubic-bezier(.2,.8,.2,1) 160ms both vt-in-right; }
+  html:active-view-transition-type(backward)::view-transition-old(page) { animation: 180ms cubic-bezier(.4,0,1,1) both vt-out-right; }
+  html:active-view-transition-type(backward)::view-transition-new(page) { animation: 400ms cubic-bezier(.2,.8,.2,1) 160ms both vt-in-left; }
 }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes vt-fade { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-sink     { to   { opacity: 0; transform: scale(0.98) translateY(-8px); filter: blur(2px); } }
+@keyframes vt-rise     { from { opacity: 0; transform: translateY(28px); filter: blur(4px); } }
+@keyframes vt-out-left { to   { opacity: 0; transform: translateX(-60px); } }
+@keyframes vt-in-right { from { opacity: 0; transform: translateX(80px); } }
+@keyframes vt-out-right{ to   { opacity: 0; transform: translateX(60px); } }
+@keyframes vt-in-left  { from { opacity: 0; transform: translateX(-80px); } }
 details.faq[open] { border-left: 0; box-shadow: none; background: none; }
 .cta-band .cta-actions .btn { margin-top: 0; }
 .btn-split-label, .btn-split-arrow { min-height: 3rem; }
