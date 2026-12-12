@@ -2972,3 +2972,118 @@ html[data-theme="dark"] .flow-hero, html[data-theme="dark"] .page-head, html[dat
 .site-header, .site-header.is-stuck { background: rgb(255 255 255 / 0.88); }
 html[data-theme="dark"] .site-header, html[data-theme="dark"] .site-header.is-stuck { background: rgb(18 26 38 / 0.88); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-header { background: rgb(18 26 38 / 0.88); } }
+
+/* ------------------------------------------------ Market cards (fanned) */
+.markets-fan { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 6vw, 4.5rem); overflow: clip; }
+.markets-fan-head { max-width: 40rem; margin: 0 auto clamp(2rem, 5vw, 3.5rem); text-align: center; }
+.markets-fan-head h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -0.02em; text-wrap: balance; }
+.markets-fan-head p { color: var(--ink-2); margin-top: 0.6rem; text-wrap: pretty; }
+
+.mcards { display: flex; justify-content: center; padding-block: 1rem 2rem; }
+.mcard {
+  --rot: 0deg; --ty: 0px; --fx: 0px;
+  position: relative; isolation: isolate; overflow: hidden;
+  flex: 0 0 auto; width: 14rem; aspect-ratio: 4 / 5; margin-inline: -0.35rem;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem;
+  padding: 1.3rem 1.3rem 1.5rem; border-radius: 22px;
+  color: #fff; text-decoration: none;
+  background: var(--mc); box-shadow: 0 18px 40px -18px var(--mc-shadow), 0 2px 6px rgb(0 0 0 / 0.08);
+  transform: translateY(var(--ty)) rotate(var(--rot));
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
+}
+.mcard:nth-child(1) { --rot: -8deg; --ty: 26px; --fx: 27rem; z-index: 1; }
+.mcard:nth-child(2) { --rot: -4deg; --ty: 6px;  --fx: 13.5rem; z-index: 2; }
+.mcard:nth-child(3) { --rot: 0deg;  --ty: 0px;  --fx: 0rem;  z-index: 3; }
+.mcard:nth-child(4) { --rot: 4deg;  --ty: 6px;  --fx: -13.5rem; z-index: 2; }
+.mcard:nth-child(5) { --rot: 8deg;  --ty: 26px; --fx: -27rem; z-index: 1; }
+.mcard:hover, .mcard:focus-visible { transform: translateY(calc(var(--ty) - 14px)) rotate(calc(var(--rot) * 0.4)); z-index: 5; box-shadow: 0 28px 50px -20px var(--mc-shadow), 0 2px 8px rgb(0 0 0 / 0.1); }
+.mcard:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
+
+.mcard--forex   { --mc: #3a6ee8; --mc-shadow: rgb(58 110 232 / .7); }
+.mcard--gold    { --mc: #f4b520; --mc-shadow: rgb(214 150 10 / .7); color: #2a1f05; }
+.mcard--crypto  { --mc: #f2603c; --mc-shadow: rgb(242 96 60 / .7); }
+.mcard--stocks  { --mc: #12a06c; --mc-shadow: rgb(18 160 108 / .7); }
+.mcard--indices { --mc: #1c1b2e; --mc-shadow: rgb(28 27 46 / .8); }
+
+.mcard-art { position: absolute; z-index: -1; top: -8%; right: -22%; width: 78%; opacity: 0.22; }
+.mcard-icon { position: absolute; top: 1.2rem; left: 1.2rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 12px; background: rgb(255 255 255 / 0.18); }
+.mcard--gold .mcard-icon { background: rgb(255 255 255 / 0.35); }
+.mcard-icon svg { width: 1.3rem; height: 1.3rem; }
+.mcard-state { position: absolute; top: 1.35rem; right: 1.2rem; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgb(0 0 0 / 0.18); }
+.mcard-state svg { width: 0.75rem; height: 0.75rem; margin-right: 0.3rem; vertical-align: -0.08rem; }
+.mcard-state .if-open { display: none; }
+.is-earn-complete .mcard-state .if-open { display: inline; }
+.is-earn-complete .mcard-state .if-locked { display: none; }
+.mcard-name { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.mcard-text { font-size: 0.92rem; line-height: 1.45; opacity: 0.92; }
+
+/* One orchestrated moment: the deck fans out as it scrolls into view */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mcard { animation: mcard-fan linear both; animation-timeline: view(); animation-range: entry 15% cover 40%; }
+    .mcard:hover, .mcard:focus-visible { animation-play-state: paused; }
+  }
+}
+@keyframes mcard-fan {
+  from { transform: translateX(var(--fx)) translateY(40px) rotate(0deg) scale(0.94); }
+  to   { transform: translateY(var(--ty)) rotate(var(--rot)); }
+}
+
+@media (max-width: 1180px) { .mcard { width: 12.4rem; margin-inline: -0.3rem; } .mcard-name { font-size: 1.5rem; } .mcard-text { font-size: 0.86rem; } }
+@media (max-width: 1040px) {
+  .mcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; padding: 0; }
+  .mcard, .mcard:nth-child(n) { width: auto; margin: 0; aspect-ratio: auto; min-height: 12.5rem; transform: none; animation: none; }
+  .mcard:nth-child(5) { grid-column: 1 / -1; min-height: 10rem; }
+  .mcard:hover { transform: translateY(-4px); }
+}
+@media (max-width: 420px) { .mcards { grid-template-columns: 1fr; } .mcard:nth-child(5) { grid-column: auto; } }
+html[data-theme="dark"] .mcard--indices { box-shadow: inset 0 0 0 1px #34465f, 0 18px 40px -18px #000; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mcard--indices { box-shadow: inset 0 0 0 1px #34465f, 0 18px 40px -18px #000; } }
+
+/* --------------------------------------------- Split secondary button */
+.btn-split { display: inline-flex; gap: 3px; text-decoration: none; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.btn-split-label, .btn-split-arrow { display: inline-flex; align-items: center; min-height: 2.75rem; background: var(--surface-3); transition: background 0.2s ease; }
+.btn-split-label { padding: 0 1.15rem; border-radius: 12px 4px 4px 12px; }
+.btn-split-arrow { justify-content: center; width: 2.75rem; border-radius: 4px 12px 12px 4px; }
+.btn-split-arrow svg { width: 1.05rem; height: 1.05rem; transition: transform 0.25s cubic-bezier(.2,.8,.2,1); }
+.btn-split:hover .btn-split-label, .btn-split:hover .btn-split-arrow { background: color-mix(in oklch, var(--surface-3) 80%, var(--ink)); }
+.btn-split:hover .btn-split-arrow svg { transform: translateX(3px); }
+.btn-split:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 12px; }
+.btn-split--dark { color: #fff; }
+.btn-split--dark .btn-split-label, .btn-split--dark .btn-split-arrow { background: rgb(255 255 255 / 0.12); }
+.btn-split--dark:hover .btn-split-label, .btn-split--dark:hover .btn-split-arrow { background: rgb(255 255 255 / 0.2); }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: inherit; margin-top: 1.2rem; }
+.cta-actions .btn { margin: 0; }
+
+/* -------------------------------------------- FAQ as a plain ruled list */
+.faq-list { gap: 0; border-top: 1px solid var(--line); }
+details.faq { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+details.faq summary { padding: 1.15rem 0.25rem; font-family: var(--font-sans); font-weight: 700; font-size: 1.02rem; }
+details.faq summary:hover { color: var(--violet); }
+details.faq .faq-body { padding: 0 0.25rem 1.2rem; }
+@supports selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-list { interpolate-size: allow-keywords; }
+    details.faq::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.3s cubic-bezier(.2,.8,.2,1), opacity 0.25s ease, content-visibility 0.3s allow-discrete; }
+    details.faq[open]::details-content { block-size: auto; opacity: 1; }
+  }
+}
+
+/* ------------------------------------- Page-to-page transitions (MPA) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: 140ms ease-out both vt-out; }
+  ::view-transition-new(root) { animation: 280ms cubic-bezier(.2,.8,.2,1) 40ms both vt-in; }
+  ::view-transition-group(site-header) { animation: none; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+details.faq[open] { border-left: 0; box-shadow: none; background: none; }
+.mcard-state { display: inline-flex; align-items: center; white-space: nowrap; }
+.mcard-state .if-locked { display: inline-flex; align-items: center; }
+.is-earn-complete .mcard-state .if-locked { display: none; }
+.cta-band .cta-actions .btn { margin-top: 0; }
+.btn-split-label, .btn-split-arrow { min-height: 3rem; }
+.btn-split-arrow { width: 3rem; }
+@media (max-width: 420px) { .mcard, .mcard:nth-child(n) { min-height: 9.5rem; } }

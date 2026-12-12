@@ -167,30 +167,4 @@
     run();
   }
 
-  /* ------------------------------------------------------------ Reveal -- */
-
-  const canAnimate =
-    "IntersectionObserver" in window &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (canAnimate) {
-    const targets = document.querySelectorAll("[data-reveal]");
-    targets.forEach((el) => {
-      el.style.opacity = "0";
-      el.style.transform = "translateY(18px)";
-      el.style.transition = "opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1)";
-    });
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.style.opacity = "1";
-          entry.target.style.transform = "none";
-          io.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-    targets.forEach((el) => io.observe(el));
-  }
 })();
