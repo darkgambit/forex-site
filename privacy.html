@@ -111,12 +111,22 @@
     <p>Depending on where you live, you may have the right to access, correct, delete or restrict the processing of your personal data, to object to processing, to data portability, and to lodge a complaint with your local supervisory authority. To exercise these rights, contact us using the details published on this website.</p>
 
     <h2 id="accounts">Optional accounts</h2>
-    <p>You never need an account to use this site. If you choose to register so your lesson progress is saved, we collect your <strong>email address</strong>, a <strong>password</strong> and your <strong>course progress</strong> (which of the four How to Earn lessons you have passed).</p>
+    <p>You never need an account to use this site. If you choose to register so your lesson progress is saved, we collect your <strong>email address</strong>, a <strong>password</strong> and your <strong>course progress</strong> (which of the 12 Foundation lessons you have passed).</p>
     <ul>
       <li>Accounts are run by our sign-in provider, <strong>Supabase</strong>, acting as our data processor. Your password is sent over an encrypted (HTTPS) connection and stored only as a salted, one-way hash; we can never see it.</li>
       <li>Your progress is stored in a database protected by row-level security, so each account can read and change only its own progress.</li>
       <li>We use your email only to confirm your account, reset your password and send messages you ask for. We do not sell it or use it for marketing without your consent.</li>
       <li>You can delete your account at any time from the <a href="account.html">account page</a>. This permanently erases your email, password hash and saved progress.</li>
+    </ul>
+
+    <h2 id="tutor">Lesson tutor (AI)</h2>
+    <p>Registered students can ask the lesson tutor questions about the Foundation lessons. The tutor is optional; nothing is sent unless you type a question and press send.</p>
+    <ul>
+      <li>Your question, the title of the lesson you are on and a random account ID are sent to our automation server and then to <strong>Google Gemini</strong>, the AI model that writes the answer. Your email address and name are not sent.</li>
+      <li>We use Google's free tier of the Gemini API. On the free tier, Google may use questions and answers to improve its products. Please don't type personal or financial details into the tutor.</li>
+      <li>To keep the conversation flowing, the tutor remembers your last few questions for a short time. The chat on your screen is kept only in your browser tab and is cleared when you close the tab or log out.</li>
+      <li>We count how many questions each account asks per day (up to 20) to keep the service free and fair. The count is deleted with your account.</li>
+      <li>The tutor explains the lessons only. Its answers are not financial advice.</li>
     </ul>
 
     <h2>Retention</h2>
