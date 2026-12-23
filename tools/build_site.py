@@ -22,7 +22,7 @@ DATA = os.path.join(ROOT, "tools", "data")
 SITE_URL = "https://tradingforbeginners.pages.dev"
 MARKETS = ["forex", "gold", "crypto", "stocks", "indices"]
 FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-ASSET_V = "1"  # bump to bust caches
+ASSET_V = "3"  # bump to bust caches
 
 _private = os.path.join(DATA, "course.private.json")
 PRIVATE = os.path.exists(_private)  # has test answers (local only, never committed)

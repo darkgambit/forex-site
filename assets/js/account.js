@@ -45,6 +45,7 @@
         client.auth.onAuthStateChange(function (event, session) {
           var was = user && user.id;
           user = session ? session.user : null;
+          known = true;
           paint();
           document.dispatchEvent(new CustomEvent("tfb:auth", { detail: { event: event, user: user } }));
           if (user && user.id !== was) sync();
@@ -63,8 +64,10 @@
     return (n && String(n).trim()) || (u.email ? u.email.split("@")[0] : "");
   }
 
+  var known = false; // true once we know whether this visitor is signed in
   function paint() {
-    document.documentElement.classList.toggle("has-session", !!user);
+    // boot.js sets has-session from storage; only change it once the session is known
+    if (known) document.documentElement.classList.toggle("has-session", !!user);
     document.querySelectorAll("[data-auth-in]").forEach(function (a) { a.hidden = !user; });
     document.querySelectorAll("[data-user-name]").forEach(function (el) { el.textContent = user ? displayName(user) : ""; });
   }
@@ -161,14 +164,17 @@
   if (hasStoredSession() || urlHasAuthReturn() || document.querySelector("[data-account-page]") || document.querySelector("[data-needs-auth]")) {
     load().then(function (c) { return c.auth.getSession(); }).then(function (r) {
       user = r.data.session ? r.data.session.user : null;
+      known = true;
       paint();
       document.dispatchEvent(new CustomEvent("tfb:auth", { detail: { event: "INITIAL", user: user } }));
       if (user) (window.TFB ? window.TFB.ready : Promise.resolve()).then(sync);
     }).catch(function (error) {
+      known = true;
       console.warn(error.message);
       document.dispatchEvent(new CustomEvent("tfb:auth", { detail: { event: "ERROR", user: null } }));
     });
   } else {
+    known = true;
     // tell pages that wait for sign-in state that this visitor is a guest
     setTimeout(function () { document.dispatchEvent(new CustomEvent("tfb:auth", { detail: { event: "GUEST", user: null } })); }, 0);
   }

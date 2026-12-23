@@ -391,3 +391,4 @@ html.js.gate-ready main[data-gate] { visibility: visible; }
 }
 .points li > div > p { margin: .35rem 0 0; }
 .pt-title { display: block; font-family: var(--font-title); font-size: 1.12rem; }
+.cert-section .btn { margin-bottom: 1.2rem; }
