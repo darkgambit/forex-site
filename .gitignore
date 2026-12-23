@@ -7,3 +7,7 @@ Thumbs.db
 !.dev.vars.example
 .env*
 !.env.example
+
+# test and final-quiz answers: never commit (public repo); they live in Supabase
+tools/data/course.private.json
+tools/data/test_answers.sql

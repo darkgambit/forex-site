@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="page-lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Stop loss plus an ATR buffer | TradingForBeginners</title>
+<meta name="description" content="Where to place your stop loss, how to add an ATR buffer, and why you never move it. Lesson 3.2.3.">
+<link rel="canonical" href="https://tradingforbeginners.pages.dev/lesson/3-2-3.html">
+<meta property="og:title" content="Stop loss plus an ATR buffer">
+<meta property="og:description" content="Where to place your stop loss, how to add an ATR buffer, and why you never move it. Lesson 3.2.3.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tradingforbeginners.pages.dev/lesson/3-2-3.html">
+<meta property="og:image" content="https://tradingforbeginners.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00463C">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<script src="../assets/js/boot.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+</head>
+<body data-item="3.2.3" data-item-market="" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo-link" href="../index.html" aria-label="Home"><svg class="logo" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-width="1.6"><path d="M7 4v20" stroke="#f26b4f"/><rect x="4" y="9" width="6" height="11" rx="1.4" fill="#f26b4f"/><path d="M18 3v21" stroke="#f3efd9"/><rect x="15" y="7" width="6" height="12" rx="1.4" fill="#f3efd9"/><path d="M29 2v16" stroke="#c9ef8a"/><rect x="26" y="4" width="6" height="9" rx="1.4" fill="#c9ef8a"/></g></svg></a>
+    <nav class="auth" aria-label="Account" data-auth>
+      <a class="btn btn-outline-light" href="../account.html#login" data-auth-out>Log in</a>
+      <a class="btn btn-lime" href="../account.html#register" data-auth-out>Sign up free</a>
+      <a class="btn btn-outline-light" href="../account.html" data-auth-in hidden><span data-user-name>Your account</span></a>
+    </nav>
+  </div>
+</header>
+<div class="guest-bar" data-guest-bar><p class="wrap">You’re learning as a guest. <a href="../account.html#register">Sign up or log in</a> to save your progress.</p></div>
+<main id="main" class="page lesson" data-gate>
+  <div class="wrap narrow">
+    <article data-lesson-body>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/core.html">Step 3: Core skills</a><span aria-hidden="true"> › </span><span aria-current="page">Lesson 3.2.3</span></nav>
+      <h1>Stop loss plus an ATR buffer</h1>
+      <p class="meta"><span>About 6 minutes</span><span>Quiz: 3 questions</span><span class="meta-passed" data-passed hidden>Passed <span aria-hidden="true">✓</span></span></p>
+      <div class="topic"><p class="topic-title">Where to place your stop loss, how to add an ATR buffer, and why you never move it.</p><p>By the end, you can:</p><ul><li>Place a stop beyond the pullback low or high</li><li>Work out a stop price with an ATR buffer</li><li>Explain why you never move your stop</li></ul></div>
+      <section class="discussion"><ol class="points"><li><div><strong class="pt-title">The stop goes where your idea is wrong</strong><p>For a buy, your idea is that buyers will hold the floor. If price falls clearly below the pullback low, the idea is wrong. Your stop goes there, so you exit with a small, planned loss.</p></div></li><li><div><strong class="pt-title">Add an ATR buffer</strong><p>Price sometimes pokes just past a low with a quick wick, then turns. So add a small cushion, called the <strong>ATR buffer</strong>. Our rule: buffer = half the ATR(14) on your entry chart. If ATR is 4.0, the buffer is 2.0.</p></div></li><li><div><strong class="pt-title">Buy stop vs sell stop</strong></div></li><li><div><strong>Buy:</strong> stop = pullback low minus the buffer.</div></li><li><div><strong>Sell:</strong> stop = pullback high plus the buffer.</div></li><li><div><strong class="pt-title">Never squeeze your stop</strong><p>Don&#x27;t make your stop smaller just to trade bigger. Normal wiggles will hit it again and again. Put the stop where the chart says. Then make the trade size fit 1% risk (Module 3.3).</p></div></li><li><div><strong class="pt-title">Never move your stop</strong><p>Once the trade is open, never move the stop further away. That turns a small loss into a big one. Don&#x27;t move it to break-even either. Only the stop loss or take profit closes the trade.</p></div></li></ol></section>
+      <section class="example"><h2>Example: Working out a buy stop</h2><figure class="pic"><img src="../assets/course/img-3ada14a7f1.jpg" alt="A buy at 116.2 with the stop at 109.6: the pullback low of 111.6 minus a 2.0 buffer." loading="lazy" decoding="async"></figure><p>Buy signal at 116.2. Pullback low is 111.6. ATR is 4.0, so the buffer is 2.0.</p><div class="table-wrap"><table><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Working</strong></th><th scope="col"><strong>Result</strong></th></tr></thead><tbody><tr><th scope="row">1. Entry</th><td>Signal candle closes at 116.2</td><td>Buy at 116.2</td></tr><tr><th scope="row">2. Stop</th><td>111.6 − 2.0</td><td>Stop loss at 109.6</td></tr><tr><th scope="row">3. Stop distance</th><td>116.2 − 109.6</td><td>6.6 points</td></tr></tbody></table></div></section>
+      
+      
+      <details class="fold"><summary>New words</summary><dl class="words"><div class="word"><dt>Structure</dt><dd>The peaks, valleys and zones already on the chart.</dd></div><div class="word"><dt>ATR buffer</dt><dd>A small cushion past the pullback low or high. Half the ATR.</dd></div><div class="word"><dt>Stop distance</dt><dd>How far your stop is from your entry.</dd></div></dl></details>
+      <details class="fold"><summary>Try it (optional)</summary><div class="fold-body"><ol class="points"><li><div>Add ATR(14) to a trending chart in MT5.</div></li><li><div>Pick a recent pullback low (or high) and read the ATR.</div></li><li><div>Work out where your stop would go: the low minus half the ATR.</div></li></ol><p class="muted small">Nothing is sent to us. This is just for you.</p></div></details>
+      <div class="lesson-actions">
+        <a class="btn btn-ghost" href="../learn/core.html"><span aria-hidden="true">←</span> All lessons</a>
+        <a class="btn btn-primary" href="../quiz.html?id=3.2.3">Take the quiz <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <section class="locked" data-locked hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/core.html">Step 3: Core skills</a><span aria-hidden="true"> › </span><span aria-current="page">Lesson 3.2.3</span></nav>
+      <h1>Stop loss plus an ATR buffer</h1>
+      <p class="lead">This opens when you pass everything before it.</p>
+      <a class="btn btn-primary" data-next-link href="../index.html"></a>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>Education only, not financial advice. Trading CFDs carries a high risk of losing money.</p>
+    <nav aria-label="Legal"><a href="../disclaimer.html">Risk warning</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/account.js?v=1"></script>
+<script src="../assets/js/app.js?v=1"></script>
+<script src="../assets/js/tools.js?v=1"></script>
+<script src="../assets/js/pip.js?v=1"></script>
+</body>
+</html>

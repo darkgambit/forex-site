@@ -1,0 +1,113 @@
+
+<main id="main" class="page" data-account-page>
+  <div class="wrap narrow">
+
+
+  <section class="account-wrap">
+    <div class="account-card">
+      <div class="acct-loading" data-view="loading"><p>Loading…</p></div>
+
+      <!-- Signed out -->
+      <div data-view="signed-out" hidden>
+        <h1>Sign up free or log in</h1>
+        <p class="acct-lead">An account is <strong>optional</strong>. You can learn as a guest. Sign up to keep your progress on any device and to get your certificate.</p>
+        <div class="acct-tabs" role="tablist" aria-label="Account">
+          <button type="button" role="tab" id="tab-register" aria-controls="panel-register" aria-selected="true" data-tab="register">Sign up</button>
+          <button type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="false" data-tab="login">Log in</button>
+        </div>
+
+        <form class="acct-form" id="panel-register" role="tabpanel" aria-labelledby="tab-register" data-form="register" novalidate>
+        <div class="field">
+          <label for="reg-name">Your name</label>
+          <input id="reg-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <span class="hint">Shown on your certificate.</span>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" required maxlength="254" inputmode="email">
+        </div>
+        <div class="field">
+          <label for="reg-password">Create a password</label>
+          <div class="pw-wrap">
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" aria-describedby="reg-password-hint">
+            <button class="pw-toggle" type="button" data-pw-toggle="reg-password" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <span class="hint" id="reg-password-hint">At least 8 characters. A long phrase is stronger than a short complex word.</span>
+        </div>
+        <label class="acct-check"><input type="checkbox" name="agree" required> <span>I agree to the <a href="terms.html">terms of use</a> and <a href="privacy.html">privacy policy</a>.</span></label>
+        <button class="btn btn-primary btn-block" type="submit">Create free account</button>
+        <p class="acct-msg" role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="acct-form" id="panel-login" role="tabpanel" aria-labelledby="tab-login" data-form="login" novalidate hidden>
+        <div class="field">
+          <label for="log-email">Email</label>
+          <input id="log-email" name="email" type="email" autocomplete="username" required maxlength="254" inputmode="email">
+        </div>
+        <div class="field">
+          <label for="log-password">Password</label>
+          <div class="pw-wrap">
+            <input id="log-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72">
+            <button class="pw-toggle" type="button" data-pw-toggle="log-password" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+        <p class="acct-msg" role="status" aria-live="polite"></p>
+        <p class="acct-alt"><button type="button" class="link-btn" data-show="forgot">Forgot your password?</button></p>
+        </form>
+      </div>
+
+      <!-- Forgot password -->
+      <form class="acct-form" data-view="forgot" data-form="forgot" novalidate hidden>
+        <h1>Reset your password</h1>
+        <p class="acct-lead">Enter your email and we will send you a link to choose a new password.</p>
+        <div class="field">
+          <label for="fg-email">Email</label>
+          <input id="fg-email" name="email" type="email" autocomplete="email" required maxlength="254" inputmode="email">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Send reset link</button>
+        <p class="acct-msg" role="status" aria-live="polite"></p>
+        <p class="acct-alt"><button type="button" class="link-btn" data-show="signed-out">Back to log in</button></p>
+      </form>
+
+      <!-- Choose new password (after the reset link) -->
+      <form class="acct-form" data-view="recovery" data-form="recovery" novalidate hidden>
+        <h1>Choose a new password</h1>
+        <div class="field">
+          <label for="new-password">New password</label>
+          <div class="pw-wrap">
+            <input id="new-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" aria-describedby="new-password-hint">
+            <button class="pw-toggle" type="button" data-pw-toggle="new-password" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <span class="hint" id="new-password-hint">At least 8 characters.</span>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Save new password</button>
+        <p class="acct-msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Signed in -->
+      <div data-view="signed-in" hidden>
+        <h1>Your account</h1>
+        <p class="acct-lead">Signed in as <strong data-user-email></strong></p>
+        <div class="acct-progress">
+          <p><strong data-progress-count>0</strong> lessons and tests passed, saved to your account.</p>
+          <a class="btn btn-primary" href="index.html">Continue the course</a>
+        </div>
+        <div class="acct-actions">
+          <button class="btn btn-ghost" type="button" data-signout>Log out</button>
+        </div>
+        <details class="acct-danger">
+          <summary>Delete my account</summary>
+          <p>This permanently deletes your account and saved progress. It cannot be undone.</p>
+          <button class="btn btn-danger" type="button" data-delete-account>Delete my account permanently</button>
+          <p class="acct-msg" role="status" aria-live="polite"></p>
+        </details>
+      </div>
+
+      <p class="acct-security small muted">Passwords are sent over an encrypted connection to our sign-in provider, Supabase, and stored only as a secure hash. This site never sees or stores your password. See the <a href="privacy.html#accounts">privacy policy</a>.</p>
+    </div>
+  </section>
+
+  </div>
+</main>

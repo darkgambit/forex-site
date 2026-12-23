@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="page-lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Honest backtesting by hand | TradingForBeginners</title>
+<meta name="description" content="How to test your rules on old charts, one candle at a time, without cheating. Lesson 3.5.1.">
+<link rel="canonical" href="https://tradingforbeginners.pages.dev/lesson/3-5-1.html">
+<meta property="og:title" content="Honest backtesting by hand">
+<meta property="og:description" content="How to test your rules on old charts, one candle at a time, without cheating. Lesson 3.5.1.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tradingforbeginners.pages.dev/lesson/3-5-1.html">
+<meta property="og:image" content="https://tradingforbeginners.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00463C">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<script src="../assets/js/boot.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+</head>
+<body data-item="3.5.1" data-item-market="" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo-link" href="../index.html" aria-label="Home"><svg class="logo" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-width="1.6"><path d="M7 4v20" stroke="#f26b4f"/><rect x="4" y="9" width="6" height="11" rx="1.4" fill="#f26b4f"/><path d="M18 3v21" stroke="#f3efd9"/><rect x="15" y="7" width="6" height="12" rx="1.4" fill="#f3efd9"/><path d="M29 2v16" stroke="#c9ef8a"/><rect x="26" y="4" width="6" height="9" rx="1.4" fill="#c9ef8a"/></g></svg></a>
+    <nav class="auth" aria-label="Account" data-auth>
+      <a class="btn btn-outline-light" href="../account.html#login" data-auth-out>Log in</a>
+      <a class="btn btn-lime" href="../account.html#register" data-auth-out>Sign up free</a>
+      <a class="btn btn-outline-light" href="../account.html" data-auth-in hidden><span data-user-name>Your account</span></a>
+    </nav>
+  </div>
+</header>
+<div class="guest-bar" data-guest-bar><p class="wrap">You’re learning as a guest. <a href="../account.html#register">Sign up or log in</a> to save your progress.</p></div>
+<main id="main" class="page lesson" data-gate>
+  <div class="wrap narrow">
+    <article data-lesson-body>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/core.html">Step 3: Core skills</a><span aria-hidden="true"> › </span><span aria-current="page">Lesson 3.5.1</span></nav>
+      <h1>Honest backtesting by hand</h1>
+      <p class="meta"><span>About 6 minutes</span><span>Quiz: 3 questions</span><span class="meta-passed" data-passed hidden>Passed <span aria-hidden="true">✓</span></span></p>
+      <div class="topic"><p class="topic-title">How to test your rules on old charts, one candle at a time, without cheating.</p><p>By the end, you can:</p><ul><li>Explain backtesting in plain words</li><li>Avoid peeking ahead and skipping losses</li><li>Log every test trade the same way</li></ul></div>
+      <section class="discussion"><ol class="points"><li><div><strong class="pt-title">What backtesting is</strong><p><strong>Backtesting</strong> means testing your rules on past charts. You go back in time and see how your rules would have done.</p></div></li><li><div><strong class="pt-title">Move one candle at a time</strong><p>Hide the future candles. In MT5 desktop, press <strong>F12</strong> to move forward one candle. If you can see what happens next, every setup looks easy. This trap is called <strong>hindsight bias</strong>.</p></div></li><li><div><strong class="pt-title">Never skip a loss</strong><p>Log every setup your rules find, wins and losses. Logging only the winners is <strong>cherry-picking</strong>. It gives you fake confidence.</p></div></li><li><div><strong class="pt-title">Use the same rules every time</strong><p>Same trend check, same zones, same entry signal, same stop, same target, same news rule. If you change rules halfway, the results mean nothing.</p></div></li><li><div><strong class="pt-title">Keep a simple log</strong><p>For each trade write: date, market, buy or sell, result in R, and a short note. Use the spreadsheet template from the website.</p></div></li></ol></section>
+      <section class="example"><h2>Example: The first rows of a log</h2><figure class="pic"><img src="../assets/course/img-9a373186b5.jpg" alt="A chart where the future candles are hidden behind a grey block, so you decide with only what you can see." loading="lazy" decoding="async"></figure><p>Every valid setup goes in, win or lose.</p><div class="table-wrap"><table><thead><tr><th scope="col"><strong>Trade</strong></th><th scope="col"><strong>Buy or sell</strong></th><th scope="col"><strong>Result</strong></th><th scope="col"><strong>Logged?</strong></th></tr></thead><tbody><tr><th scope="row">1</th><td>Buy</td><td>+2.0R</td><td>Yes</td></tr><tr><th scope="row">2</th><td>Sell</td><td>−1.0R</td><td>Yes. No cherry-picking</td></tr><tr><th scope="row">3</th><td>Buy</td><td>−1.0R</td><td>Yes</td></tr></tbody></table></div></section>
+      
+      <div class="tool" data-tool="downloads" data-market=""></div>
+      <details class="fold"><summary>New words</summary><dl class="words"><div class="word"><dt>Backtesting</dt><dd>Testing your trading rules on past charts.</dd></div><div class="word"><dt>Hindsight bias</dt><dd>Thinking a setup was obvious only because you already saw what happened.</dd></div><div class="word"><dt>Cherry-picking</dt><dd>Logging only your winners and leaving out losses.</dd></div></dl></details>
+      <details class="fold"><summary>Try it (optional)</summary><div class="fold-body"><ol class="points"><li><div>In MT5, scroll back a few months on one chart.</div></li><li><div>Press F12 to move forward one candle at a time.</div></li><li><div>Log 10 setups that follow your rules, wins and losses alike.</div></li></ol><p class="muted small">Nothing is sent to us. This is just for you.</p></div></details>
+      <div class="lesson-actions">
+        <a class="btn btn-ghost" href="../learn/core.html"><span aria-hidden="true">←</span> All lessons</a>
+        <a class="btn btn-primary" href="../quiz.html?id=3.5.1">Take the quiz <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <section class="locked" data-locked hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/core.html">Step 3: Core skills</a><span aria-hidden="true"> › </span><span aria-current="page">Lesson 3.5.1</span></nav>
+      <h1>Honest backtesting by hand</h1>
+      <p class="lead">This opens when you pass everything before it.</p>
+      <a class="btn btn-primary" data-next-link href="../index.html"></a>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>Education only, not financial advice. Trading CFDs carries a high risk of losing money.</p>
+    <nav aria-label="Legal"><a href="../disclaimer.html">Risk warning</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/account.js?v=1"></script>
+<script src="../assets/js/app.js?v=1"></script>
+<script src="../assets/js/tools.js?v=1"></script>
+<script src="../assets/js/pip.js?v=1"></script>
+</body>
+</html>

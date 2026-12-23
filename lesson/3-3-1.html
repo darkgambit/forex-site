@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="page-lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>1% risk and R-multiples | TradingForBeginners</title>
+<meta name="description" content="How to work out your 1% risk, and how to measure trades in R. Lesson 3.3.1.">
+<link rel="canonical" href="https://tradingforbeginners.pages.dev/lesson/3-3-1.html">
+<meta property="og:title" content="1% risk and R-multiples">
+<meta property="og:description" content="How to work out your 1% risk, and how to measure trades in R. Lesson 3.3.1.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tradingforbeginners.pages.dev/lesson/3-3-1.html">
+<meta property="og:image" content="https://tradingforbeginners.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00463C">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<script src="../assets/js/boot.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+</head>
+<body data-item="3.3.1" data-item-market="" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo-link" href="../index.html" aria-label="Home"><svg class="logo" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-width="1.6"><path d="M7 4v20" stroke="#f26b4f"/><rect x="4" y="9" width="6" height="11" rx="1.4" fill="#f26b4f"/><path d="M18 3v21" stroke="#f3efd9"/><rect x="15" y="7" width="6" height="12" rx="1.4" fill="#f3efd9"/><path d="M29 2v16" stroke="#c9ef8a"/><rect x="26" y="4" width="6" height="9" rx="1.4" fill="#c9ef8a"/></g></svg></a>
+    <nav class="auth" aria-label="Account" data-auth>
+      <a class="btn btn-outline-light" href="../account.html#login" data-auth-out>Log in</a>
+      <a class="btn btn-lime" href="../account.html#register" data-auth-out>Sign up free</a>
+      <a class="btn btn-outline-light" href="../account.html" data-auth-in hidden><span data-user-name>Your account</span></a>
+    </nav>
+  </div>
+</header>
+<div class="guest-bar" data-guest-bar><p class="wrap">You’re learning as a guest. <a href="../account.html#register">Sign up or log in</a> to save your progress.</p></div>
+<main id="main" class="page lesson" data-gate>
+  <div class="wrap narrow">
+    <article data-lesson-body>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/core.html">Step 3: Core skills</a><span aria-hidden="true"> › </span><span aria-current="page">Lesson 3.3.1</span></nav>
+      <h1>1% risk and R-multiples</h1>
+      <p class="meta"><span>About 5 minutes</span><span>Quiz: 3 questions</span><span class="meta-passed" data-passed hidden>Passed <span aria-hidden="true">✓</span></span></p>
+      <div class="topic"><p class="topic-title">How to work out your 1% risk, and how to measure trades in R.</p><p>By the end, you can:</p><ul><li>Work out 1% of any balance</li><li>Explain what 1R means</li><li>Turn R results into dollars</li></ul></div>
+      <section class="discussion"><ol class="points"><li><div><strong class="pt-title">Never risk more than 1% on one trade</strong><p>To find 1%, divide your balance by 100. A $1,000 account can risk $10 per trade. A $5,000 account can risk $50.</p></div></li><li><div><strong class="pt-title">What is 1R?</strong><p><strong>1R</strong> is the amount you lose if your stop is hit. If your 1% is $10, then 1R = $10. Using R lets you compare trades even when your balance changes.</p></div></li><li><div><strong class="pt-title">Results in R</strong><p>If you lose, the result is −1R (−$10). If you win twice your risk, it is +2R (+$20). A small win might be +1.5R (+$15).</p></div></li><li><div><strong class="pt-title">Never risk more after a loss</strong><p>Risking 3% or 5% to win back a loss is one of the fastest ways to damage an account. Stay at 1%, every trade.</p></div></li><li><div><strong class="pt-title">Practise the habit on demo</strong><p>Use 1% on your demo account too. Then the habit is already there when you trade real money.</p></div></li></ol></section>
+      <section class="example"><h2>Example: A $1,000 account</h2><figure class="pic"><img src="../assets/course/img-af0d0d32b4.jpg" alt="Bars showing results on a $1,000 account: minus $10, plus $10, plus $20 and plus $30." loading="lazy" decoding="async"></figure><p>1% risk = $10, so 1R = $10.</p><div class="table-wrap"><table><thead><tr><th scope="col"><strong>Outcome</strong></th><th scope="col"><strong>In R</strong></th><th scope="col"><strong>In dollars</strong></th></tr></thead><tbody><tr><th scope="row">Stop hit</th><td>−1R</td><td>−$10</td></tr><tr><th scope="row">Small win</th><td>+1R</td><td>+$10</td></tr><tr><th scope="row">Target hit</th><td>+2R</td><td>+$20</td></tr><tr><th scope="row">Big win</th><td>+3R</td><td>+$30</td></tr></tbody></table></div></section>
+      
+      
+      <details class="fold"><summary>New words</summary><dl class="words"><div class="word"><dt>1% risk</dt><dd>The most you allow yourself to lose on one trade: 1 out of every 100 dollars.</dd></div><div class="word"><dt>1R</dt><dd>The amount you lose if the stop is hit.</dd></div><div class="word"><dt>R-multiple</dt><dd>A result measured in R, like −1R or +2R.</dd></div></dl></details>
+      <details class="fold"><summary>Try it (optional)</summary><div class="fold-body"><ol class="points"><li><div>Pick a practice balance, like $1,000 or $2,500, and work out 1%.</div></li><li><div>Write what −1R, +1R and +2R are in dollars.</div></li><li><div>Check your demo balance and note your 1% amount.</div></li></ol><p class="muted small">Nothing is sent to us. This is just for you.</p></div></details>
+      <div class="lesson-actions">
+        <a class="btn btn-ghost" href="../learn/core.html"><span aria-hidden="true">←</span> All lessons</a>
+        <a class="btn btn-primary" href="../quiz.html?id=3.3.1">Take the quiz <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <section class="locked" data-locked hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/core.html">Step 3: Core skills</a><span aria-hidden="true"> › </span><span aria-current="page">Lesson 3.3.1</span></nav>
+      <h1>1% risk and R-multiples</h1>
+      <p class="lead">This opens when you pass everything before it.</p>
+      <a class="btn btn-primary" data-next-link href="../index.html"></a>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>Education only, not financial advice. Trading CFDs carries a high risk of losing money.</p>
+    <nav aria-label="Legal"><a href="../disclaimer.html">Risk warning</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/account.js?v=1"></script>
+<script src="../assets/js/app.js?v=1"></script>
+<script src="../assets/js/tools.js?v=1"></script>
+<script src="../assets/js/pip.js?v=1"></script>
+</body>
+</html>

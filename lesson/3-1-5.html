@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="page-lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Measuring speed with ATR | TradingForBeginners</title>
+<meta name="description" content="What the ATR tool measures and why it helps you place a stop loss. Lesson 3.1.5.">
+<link rel="canonical" href="https://tradingforbeginners.pages.dev/lesson/3-1-5.html">
+<meta property="og:title" content="Measuring speed with ATR">
+<meta property="og:description" content="What the ATR tool measures and why it helps you place a stop loss. Lesson 3.1.5.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tradingforbeginners.pages.dev/lesson/3-1-5.html">
+<meta property="og:image" content="https://tradingforbeginners.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00463C">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<script src="../assets/js/boot.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+</head>
+<body data-item="3.1.5" data-item-market="" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo-link" href="../index.html" aria-label="Home"><svg class="logo" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-width="1.6"><path d="M7 4v20" stroke="#f26b4f"/><rect x="4" y="9" width="6" height="11" rx="1.4" fill="#f26b4f"/><path d="M18 3v21" stroke="#f3efd9"/><rect x="15" y="7" width="6" height="12" rx="1.4" fill="#f3efd9"/><path d="M29 2v16" stroke="#c9ef8a"/><rect x="26" y="4" width="6" height="9" rx="1.4" fill="#c9ef8a"/></g></svg></a>
+    <nav class="auth" aria-label="Account" data-auth>
+      <a class="btn btn-outline-light" href="../account.html#login" data-auth-out>Log in</a>
+      <a class="btn btn-lime" href="../account.html#register" data-auth-out>Sign up free</a>
+      <a class="btn btn-outline-light" href="../account.html" data-auth-in hidden><span data-user-name>Your account</span></a>
+    </nav>
+  </div>
+</header>
+<div class="guest-bar" data-guest-bar><p class="wrap">You’re learning as a guest. <a href="../account.html#register">Sign up or log in</a> to save your progress.</p></div>
+<main id="main" class="page lesson" data-gate>
+  <div class="wrap narrow">
+    <article data-lesson-body>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/core.html">Step 3: Core skills</a><span aria-hidden="true"> › </span><span aria-current="page">Lesson 3.1.5</span></nav>
+      <h1>Measuring speed with ATR</h1>
+      <p class="meta"><span>About 6 minutes</span><span>Quiz: 3 questions</span><span class="meta-passed" data-passed hidden>Passed <span aria-hidden="true">✓</span></span></p>
+      <div class="topic"><p class="topic-title">What the ATR tool measures and why it helps you place a stop loss.</p><p>By the end, you can:</p><ul><li>Say what ATR measures, and what it doesn&#x27;t</li><li>Read the ATR number on your market</li><li>Explain why a fast market needs a wider stop</li></ul></div>
+      <section class="discussion"><ol class="points"><li><div><strong class="pt-title">Every market has a normal size</strong><p>Some markets move gently. Others swing fast. This is called <strong>volatility</strong>. Before you place a stop loss, you need to know how big a normal candle is. Then normal wiggles won&#x27;t knock you out.</p></div></li><li><div><strong class="pt-title">ATR is a speedometer</strong><p><strong>ATR</strong> means Average True Range. It is a free tool in MT5. It shows the average size of the last 14 candles, from high to low (it also counts gaps). Like a car&#x27;s speedometer, it shows speed, not direction.</p></div></li><li><div><strong class="pt-title">Rising ATR means bigger candles</strong><p>ATR sits in a small box under your chart. When the line goes up, candles are getting bigger. This happens in big drops too, not just big rises. When the line goes down, the market is calming.</p></div></li><li><div><strong class="pt-title">Reading the number</strong><p>The ATR number uses your chart&#x27;s prices. Bigger timeframes show bigger numbers. These are example numbers. Yours will change from week to week:</p></div></li><li><div>EURUSD H1: 0.0012 = about 12 pips per hour</div></li><li><div>Gold H1: 8.50 = about $8.50 per hour</div></li><li><div>US500 H1: 18.0 = about 18 points per hour</div></li><li><div><strong class="pt-title">Why this matters</strong><p>If Gold moves $8.50 an hour, a $2 stop will get hit by normal wiggles. In Lesson 3.2.3 you add a small ATR cushion to your stop. A wider stop doesn&#x27;t mean more risk. In Module 3.3 you make the trade smaller so you still risk only 1%.</p></div></li></ol></section>
+      <section class="example"><h2>Example: H1 ATR on three markets</h2><figure class="pic"><img src="../assets/course/img-b0318546ce.jpg" alt="A price chart with the ATR line below it. The ATR rises when candles get bigger, even while price falls." loading="lazy" decoding="async"></figure><p>Compare normal hourly moves.</p><div class="table-wrap"><table><thead><tr><th scope="col"><strong>Market</strong></th><th scope="col"><strong>ATR(14) on H1</strong></th><th scope="col"><strong>Normal 1-hour move</strong></th><th scope="col"><strong>What it means for your stop</strong></th></tr></thead><tbody><tr><th scope="row">EURUSD</th><td>0.0012</td><td>12 pips</td><td>A 3-pip stop can be hit by one normal wiggle</td></tr><tr><th scope="row">Gold (XAUUSD)</th><td>8.50</td><td>$8.50</td><td>Needs a wider stop and a smaller trade than EURUSD</td></tr><tr><th scope="row">US500</th><td>18.0</td><td>18 points</td><td>Expect bigger swings at the US open (14:30 GMT)</td></tr></tbody></table></div></section>
+      
+      
+      <details class="fold"><summary>New words</summary><dl class="words"><div class="word"><dt>Volatility</dt><dd>How far and how fast price moves.</dd></div><div class="word"><dt>Indicator</dt><dd>A chart tool that calculates numbers from past prices.</dd></div><div class="word"><dt>ATR</dt><dd>Average True Range: the average size of the last 14 candles.</dd></div><div class="word"><dt>Market noise</dt><dd>Small, normal wiggles that happen all the time.</dd></div></dl></details>
+      <details class="fold"><summary>Try it (optional)</summary><div class="fold-body"><ol class="points"><li><div>Open any H1 chart in MT5.</div></li><li><div>Click Insert → Indicators → Oscillators → Average True Range. Keep Period 14 and click OK.</div></li><li><div>Read the number. Switch to M15, then H4, and watch it change.</div></li></ol><p class="muted small">Nothing is sent to us. This is just for you.</p></div></details>
+      <div class="lesson-actions">
+        <a class="btn btn-ghost" href="../learn/core.html"><span aria-hidden="true">←</span> All lessons</a>
+        <a class="btn btn-primary" href="../quiz.html?id=3.1.5">Take the quiz <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <section class="locked" data-locked hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/core.html">Step 3: Core skills</a><span aria-hidden="true"> › </span><span aria-current="page">Lesson 3.1.5</span></nav>
+      <h1>Measuring speed with ATR</h1>
+      <p class="lead">This opens when you pass everything before it.</p>
+      <a class="btn btn-primary" data-next-link href="../index.html"></a>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>Education only, not financial advice. Trading CFDs carries a high risk of losing money.</p>
+    <nav aria-label="Legal"><a href="../disclaimer.html">Risk warning</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/account.js?v=1"></script>
+<script src="../assets/js/app.js?v=1"></script>
+<script src="../assets/js/tools.js?v=1"></script>
+<script src="../assets/js/pip.js?v=1"></script>
+</body>
+</html>

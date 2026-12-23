@@ -36,9 +36,8 @@
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function paintProgress() {
-    var n = 0;
-    try { for (var i = 1; i <= 12; i++) if (localStorage.getItem("tfb-f-l" + i) === "1") n++; } catch (error) {}
-    page.querySelectorAll("[data-earn-progress]").forEach(function (el) { el.textContent = n + " of 12"; });
+    var n = window.TFB ? window.TFB.passedCount() : 0;
+    page.querySelectorAll("[data-progress-count]").forEach(function (el) { el.textContent = String(n); });
   }
   document.addEventListener("tfb:progress-loaded", paintProgress);
 
@@ -46,7 +45,7 @@
     paintProgress();
     if (recovering) { show("recovery"); return; }
     if (user) {
-      page.querySelector("[data-user-email]").textContent = user.email || "";
+      page.querySelector("[data-user-email]").textContent = acct.displayName(user) + (user.email ? " (" + user.email + ")" : "");
       show("signed-in");
     } else {
       show("signed-out");
@@ -92,7 +91,7 @@
   function friendly(error) {
     var t = (error && error.message) || "";
     if (/invalid login credentials/i.test(t)) return "That email and password do not match. Check them and try again.";
-    if (/email not confirmed/i.test(t)) return "Please confirm your email first — we sent you a link when you registered.";
+    if (/email not confirmed/i.test(t)) return "Please confirm your email first. We sent you a link when you signed up.";
     if (/rate limit|too many/i.test(t)) return "Too many attempts. Please wait a few minutes and try again.";
     if (/weak|pwned|leaked|known to be/i.test(t)) return "That password is too easy to guess or has appeared in a data breach. Please choose another.";
     if (/same.*password|different from the old/i.test(t)) return "Choose a password you have not used for this account before.";
@@ -119,6 +118,7 @@
 
   onSubmit("register", {
     validate: function (d) {
+      if (String(d.get("name") || "").trim().length < 2) return "Enter your name.";
       if (!EMAIL.test(String(d.get("email")).trim())) return "Enter a valid email address.";
       return pwRule(String(d.get("password"))) || (d.get("agree") ? "" : "Please agree to the terms and privacy policy.");
     },
@@ -126,13 +126,13 @@
       return client.auth.signUp({
         email: String(d.get("email")).trim(),
         password: String(d.get("password")),
-        options: { emailRedirectTo: here }
+        options: { emailRedirectTo: here, data: { name: String(d.get("name")).trim().replace(/\s+/g, " ").slice(0, 80) } }
       }).then(must).then(function (r) {
-        if (r.data.session) return "Account created — you are signed in and your progress is saved.";
+        if (r.data.session) return "Account created. You are signed in and your progress is saved.";
         // Same message whether or not the email was already registered, so
         // nobody can use this form to find out who has an account.
         page.querySelector('[data-form="register"]').reset();
-        return "Almost done: check your inbox and click the link to confirm your email. Then log in here.";
+        return "Almost done: check your inbox and click the link to confirm your email. Then log in here. Your guest progress will move into your account.";
       });
     }
   });
@@ -180,7 +180,7 @@
         return client.auth.signOut({ scope: "local" });
       });
     }).then(function () {
-      try { for (var i = 1; i <= 12; i++) localStorage.removeItem("tfb-f-l" + i); } catch (error) {}
+      if (window.TFB) window.TFB.reset();
       msg(box, "Your account has been deleted.", "ok");
       setTimeout(function () { location.href = "index.html"; }, 1500);
     }).catch(function (error) {

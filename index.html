@@ -1,635 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="page-landing">
 <head>
 <meta charset="utf-8">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TradingForBeginners — Learn Forex Trading From Zero, Free</title>
-<meta name="description" content="A free, structured forex trading course for complete beginners. Learn currency pairs, charts, risk management and how to choose a regulated broker — step by step, zero to pro.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>TradingForBeginners</title>
+<meta name="description" content="A free trading course for beginners. One short lesson at a time, with a short quiz to open the next lesson.">
 <link rel="canonical" href="https://tradingforbeginners.pages.dev/">
-<meta property="og:url" content="https://tradingforbeginners.pages.dev/">
-<meta property="og:site_name" content="TradingForBeginners">
-<meta property="og:image" content="https://tradingforbeginners.pages.dev/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TradingForBeginners — Learn Forex Trading From Zero, Free">
-<meta name="twitter:description" content="A free, structured forex course: currency pairs, charts, risk management and regulated brokers. Start with lesson one.">
-<meta name="twitter:image" content="https://tradingforbeginners.pages.dev/assets/og.png">
-<meta name="theme-color" content="#f5faff">
+<meta property="og:title" content="TradingForBeginners">
+<meta property="og:description" content="A free trading course for beginners. One short lesson at a time, with a short quiz to open the next lesson.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TradingForBeginners — Learn Forex Trading From Zero, Free">
-<meta property="og:description" content="A free, structured forex course: currency pairs, charts, risk management and regulated brokers. Start with lesson one.">
+<meta property="og:url" content="https://tradingforbeginners.pages.dev/">
+<meta property="og:image" content="https://tradingforbeginners.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00463C">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<script src="assets/js/boot.js"></script>
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/inline.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Course",
-      "name": "TradingForBeginners Forex Trading Course",
-      "description": "A free, structured forex trading course that takes complete beginners from the basics of currency pairs and pips to risk management and a written trading plan.",
-      "provider": { "@type": "Organization", "name": "TradingForBeginners" },
-      "hasCourseInstance": {
-        "@type": "CourseInstance",
-        "courseMode": "online",
-        "courseWorkload": "PT20H"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can I learn forex trading for free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. All lessons on TradingForBeginners are free and require no signup. A demo account from any broker lets you practise with virtual money before risking real capital." }
-        },
-        {
-          "@type": "Question",
-          "name": "How much money do I need to start trading forex?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Many brokers open accounts with a small deposit, but the amount matters less than your risk per trade. Aim to risk 1% or less of your account on any single trade, and never trade money you cannot afford to lose." }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does it take to become profitable?",
-          "acceptedAnswer": { "@type": "Answer", "text": "There is no fixed timeline. Most traders need months of deliberate practice, journaling and backtesting before results become consistent. Treat it as a skill, not a shortcut." }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need a broker to start learning?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. You can learn charts, pips and risk sizing without an account. When you are ready to practise, open a demo account first and choose a broker regulated in your country." }
-        }
-      ]
-    }
-  ]
-}
-</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<script src="assets/js/boot.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=1">
 </head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="TradingForBeginners home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <g fill="currentColor">
-            <rect x="3.2" y="10" width="3.6" height="4.5" rx="1"/>
-            <rect x="10.2" y="6" width="3.6" height="8.5" rx="1"/>
-            <rect x="17.2" y="9" width="3.6" height="7" rx="1"/>
-          </g>
-          <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-            <path d="M5 7.5v2.5M5 14.5v2"/>
-            <path d="M12 3.8v2.2M12 14.5v2.2"/>
-            <path d="M19 6.5v2.5M19 16v2"/>
-          </g>
-        </svg>
-      </span>
-      <span>Trading<span class="brand-accent">ForBeginners</span></span>
-    </a>
-
-    <div class="header-actions">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
-      </button>
-      <div class="menu-dd">
-        <button class="menu-dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" title="Menu"><svg class="dd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-        <div class="menu-dd-panel" id="site-menu" role="menu" hidden>
-          <a role="menuitem" href="#start-here">Start here</a>
-          <a role="menuitem" href="learn.html">Learn</a>
-          <a role="menuitem" href="brokers.html">Brokers</a>
-          <a role="menuitem" href="#risk">Risk toolkit</a>
-          <a role="menuitem" href="#faq">FAQ</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-
-  <!-- ==================================================== LEARNING PATH -->
-  <section class="flow-hero" id="start-here" aria-labelledby="path-title">
-    <h1 class="sr-only" id="path-title">TradingForBeginners: a free, step-by-step trading course for beginners</h1>
-    <div class="container">
-      <div class="flow">
-        <a class="flow-node flow-shared flow-root" href="lessons/foundation.html">
-          <span class="flow-here" aria-hidden="true">Start here</span><strong>1. Foundation</strong>
-          <span>Earn, orders, risk warning</span>
-          <span class="flow-prog"><b data-earn-progress>0 of 12</b> lessons passed<span class="flow-done"> · Complete ✓</span></span>
-        </a>
-
-        <div class="flow-row flow-split flow-markets" role="group" aria-label="Market basics: unlocks after the Foundation">
-          <a class="flow-node flow-market" data-gated href="learn.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><strong>Forex</strong><span>Market basics</span></a>
-          <a class="flow-node flow-market" data-gated href="markets/gold.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><strong>Gold</strong><span>Market basics</span></a>
-          <a class="flow-node flow-market" data-gated href="markets/crypto.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><strong>Crypto</strong><span>Market basics</span></a>
-          <a class="flow-node flow-market" data-gated href="markets/stocks.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><strong>Stocks</strong><span>Market basics</span></a>
-          <a class="flow-node flow-market" data-gated href="markets/indices.html"><span class="node-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><strong>Indices</strong><span>Market basics</span></a>
-        </div>
-
-        <div class="flow-core" role="group" aria-labelledby="core-title">
-          <p class="flow-core-title" id="core-title"><strong>2. Core skills (shared)</strong> <span class="soon-tag">Coming soon</span></p>
-          <ol class="flow-chips">
-              <li>Charting</li>
-              <li>Strategy</li>
-              <li>Risk mgmt</li>
-              <li>News events</li>
-          </ol>
-          <ol class="flow-chips" start="5">
-              <li>Backtesting</li>
-              <li>Trading plan</li>
-              <li>Psychology</li>
-          </ol>
-        </div>
-
-        <div class="flow-row flow-split" role="group" aria-label="Apply and demo, per market: coming soon">
-          <div class="flow-node flow-market is-soon"><strong>Forex</strong><span>Apply + demo</span></div>
-          <div class="flow-node flow-market is-soon"><strong>Gold</strong><span>Apply + demo</span></div>
-          <div class="flow-node flow-market is-soon"><strong>Crypto</strong><span>Apply + demo</span></div>
-          <div class="flow-node flow-market is-soon"><strong>Stocks</strong><span>Apply + demo</span></div>
-          <div class="flow-node flow-market is-soon"><strong>Indices</strong><span>Apply + demo</span></div>
-        </div>
-
-        <div class="flow-node flow-shared flow-grad is-soon">
-          <strong>Graduate</strong>
-          <span>Certificate + next market</span>
-        </div>
-
-        <ul class="flow-legend" aria-label="Legend">
-          <li><i class="lg-shared"></i>Shared by all students</li>
-          <li><i class="lg-market"></i>Per chosen market</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section section--tight">
-    <div class="container">
-      <div class="grid-3">
-        <article class="card feature" data-reveal>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6M7 6v12M14 6h6M17 6v12"/><path d="M3 20h18"/></svg>
-          </span>
-          <h3>Built like a course</h3>
-          <p>Eight levels, in a sensible order. Each lesson assumes only what the previous one taught you — no jumping into indicators on day one.</p>
-        </article>
-        <article class="card feature" data-reveal>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 012-2h13v18H6a2 2 0 01-2-1.5z"/><path d="M8 7h7M8 11h7M8 15h4"/></svg>
-          </span>
-          <h3>Plain English, real numbers</h3>
-          <p>Every concept comes with a worked example: what a pip is worth, how many lots to trade, what a spread actually costs you.</p>
-        </article>
-        <article class="card feature" data-reveal>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M12 9v4M12 16.5h.01"/></svg>
-          </span>
-          <h3>Risk before profit</h3>
-          <p>You will learn to cap losses and size positions before you ever place a live trade. Survival is the strategy that keeps you in the game.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================== ROADMAP -->
-  <section class="section section--surface" id="roadmap">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="kicker">The learning path</span>
-          <h2>Eight levels. Zero to pro.</h2>
-          <p>Work through it in order and you will cover everything a retail forex trader needs: mechanics, charts, strategy, risk and psychology.</p>
-        </div>
-        <a class="btn-split" href="learn.html"><span class="btn-split-label">See the full curriculum</span><span class="btn-split-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      </div>
-
-      <div class="level-list">
-        <a class="level" href="learn.html#level-1" data-stage="beginner" data-reveal>
-          <span class="level-num">01</span>
-          <div>
-            <h3>Foundations</h3>
-            <p>What forex is, how a trade works, pairs, pips and order types.</p>
-          </div>
-          <div class="level-meta"><b>7 lessons</b>Beginner</div>
-        </a>
-        <a class="level" href="learn.html#level-2" data-stage="beginner" data-reveal>
-          <span class="level-num">02</span>
-          <div>
-            <h3>Risk first</h3>
-            <p>Position sizing, stop losses, reward-to-risk and protecting capital.</p>
-          </div>
-          <div class="level-meta"><b>5 lessons</b>Beginner</div>
-        </a>
-        <a class="level" href="learn.html#level-3" data-stage="beginner" data-reveal>
-          <span class="level-num">03</span>
-          <div>
-            <h3>Market mechanics</h3>
-            <p>Spreads, commissions, swaps, sessions, liquidity and execution.</p>
-          </div>
-          <div class="level-meta"><b>6 lessons</b>Beginner</div>
-        </a>
-        <a class="level" href="learn.html#level-4" data-stage="intermediate" data-reveal>
-          <span class="level-num">04</span>
-          <div>
-            <h3>Reading charts</h3>
-            <p>Candlesticks, timeframes, support and resistance, market structure.</p>
-          </div>
-          <div class="level-meta"><b>7 lessons</b>Intermediate</div>
-        </a>
-        <a class="level" href="learn.html#level-5" data-stage="intermediate" data-reveal>
-          <span class="level-num">05</span>
-          <div>
-            <h3>Indicators &amp; confluence</h3>
-            <p>Moving averages, RSI, MACD, Bollinger Bands and ATR — used sparingly.</p>
-          </div>
-          <div class="level-meta"><b>6 lessons</b>Intermediate</div>
-        </a>
-        <a class="level" href="learn.html#level-6" data-stage="intermediate" data-reveal>
-          <span class="level-num">06</span>
-          <div>
-            <h3>Strategies that repeat</h3>
-            <p>Trend pullbacks, breakouts, ranges, multi-timeframe entries, backtesting.</p>
-          </div>
-          <div class="level-meta"><b>7 lessons</b>Intermediate</div>
-        </a>
-        <a class="level" href="learn.html#level-7" data-stage="advanced" data-reveal>
-          <span class="level-num">07</span>
-          <div>
-            <h3>Fundamentals &amp; news</h3>
-            <p>Interest rates, inflation, central banks, NFP and risk sentiment.</p>
-          </div>
-          <div class="level-meta"><b>6 lessons</b>Advanced</div>
-        </a>
-        <a class="level" href="learn.html#level-8" data-stage="advanced" data-reveal>
-          <span class="level-num">08</span>
-          <div>
-            <h3>The pro routine</h3>
-            <p>A written plan, a trading journal, review habits and realistic scaling.</p>
-          </div>
-          <div class="level-meta"><b>5 lessons</b>Advanced</div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================================================== START HERE -->
-  <section class="section" id="lessons">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="kicker">Start here</span>
-          <h2>The first lessons are live</h2>
-          <p>Short, practical reads you can finish with a coffee. New lessons are published each week.</p>
-        </div>
-        <a class="btn btn-link" href="learn.html">
-          All lessons
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-
-      <div class="lesson-grid">
-        <a class="lesson-card" href="lessons/what-is-forex.html" data-reveal>
-          <div class="lesson-top">
-            <span class="chip chip--beginner">Beginner</span>
-            <span class="lesson-time">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 6 min
-            </span>
-          </div>
-          <h3>What is forex trading, really?</h3>
-          <p>The world's largest market explained without jargon — and what actually happens when you click buy.</p>
-          <span class="lesson-more">Read lesson →</span>
-        </a>
-
-        <a class="lesson-card" href="lessons/currency-pairs.html" data-reveal>
-          <div class="lesson-top">
-            <span class="chip chip--beginner">Beginner</span>
-            <span class="lesson-time">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 8 min
-            </span>
-          </div>
-          <h3>Currency pairs, decoded</h3>
-          <p>Majors, minors and exotics — how to read a quote and why some pairs cost more to trade.</p>
-          <span class="lesson-more">Read lesson →</span>
-        </a>
-
-        <a class="lesson-card" href="lessons/pips-lots-leverage.html" data-reveal>
-          <div class="lesson-top">
-            <span class="chip chip--beginner">Beginner</span>
-            <span class="lesson-time">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 9 min
-            </span>
-          </div>
-          <h3>Pips, lots and leverage</h3>
-          <p>The three numbers that decide your profit, your loss and your margin — with worked examples.</p>
-          <span class="lesson-more">Read lesson →</span>
-        </a>
-
-        <a class="lesson-card" href="lessons/risk-management.html" data-reveal>
-          <div class="lesson-top">
-            <span class="chip chip--beginner">Beginner</span>
-            <span class="lesson-time">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 10 min
-            </span>
-          </div>
-          <h3>The 1% rule that keeps you alive</h3>
-          <p>Why position sizing matters more than your entry, and how to calculate it in seconds.</p>
-          <span class="lesson-more">Read lesson →</span>
-        </a>
-
-        <a class="lesson-card" href="lessons/choose-a-broker.html" data-reveal>
-          <div class="lesson-top">
-            <span class="chip chip--beginner">Beginner</span>
-            <span class="lesson-time">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 8 min
-            </span>
-          </div>
-          <h3>How to choose a broker safely</h3>
-          <p>Regulation, client-fund protection, spreads and the red flags that should make you walk away.</p>
-          <span class="lesson-more">Read lesson →</span>
-        </a>
-
-        <a class="lesson-card" href="learn.html" data-reveal>
-          <div class="lesson-top">
-            <span class="chip chip--new">Roadmap</span>
-          </div>
-          <h3>The complete curriculum</h3>
-          <p>See every level, every lesson and where you are on the path from your first chart to a written plan.</p>
-          <span class="lesson-more">View curriculum →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================== BROKERS -->
-  <section class="section section--surface" id="brokers">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="kicker">Brokers</span>
-          <h2>The broker we currently recommend</h2>
-          <p>You do not need a live account to learn. When you are ready to practise, start on a demo, then use a broker regulated in your country — here is the one we would start with.</p>
-        </div>
-        <a class="btn-split" href="brokers.html"><span class="btn-split-label">Broker guide</span><span class="btn-split-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      </div>
-
-      <div class="table-wrap">
-        <table class="compare">
-          <caption>Indicative data, checked <span data-affiliate-updated>December 2026</span>. Always confirm current terms on the broker's own website.</caption>
-          <thead>
-            <tr>
-              <th scope="col">Broker</th>
-              <th scope="col">Regulation</th>
-              <th scope="col">EUR/USD spread</th>
-              <th scope="col">Best for</th>
-              <th scope="col">Rating</th>
-              <th scope="col"><span class="sr-only">Action</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <div class="broker-name">
-                  <span class="broker-logo" aria-hidden="true">V</span>
-                  <div><strong>Vantage</strong><span>Raw ECN &amp; Standard</span></div>
-                </div>
-              </td>
-              <td class="muted">ASIC, FCA, CySEC, FSCA</td>
-              <td class="val">From 0.0 pips</td>
-              <td class="muted">Low entry deposit, MT4/MT5</td>
-              <td><span class="rating"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>4.6</span></td>
-              <td><a class="btn btn-primary btn-sm" data-affiliate="vantage" href="brokers.html">Visit broker</a></td>
-            </tr>
-
-          </tbody>
-        </table>
-      </div>
-
-      <p class="disclosure" id="affiliate-disclosure">
-        <strong>Affiliate disclosure:</strong> some links on this page are affiliate links. If you open an account through them, we may earn a commission at no extra cost to you. This never changes our editorial ratings. We are not a broker and do not accept deposits. Trading forex on margin carries a high level of risk. See our <a href="disclaimer.html">risk disclaimer</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- ============================================================= RISK -->
-  <section class="section" id="risk">
-    <div class="container calc">
-      <div>
-        <span class="kicker">Risk toolkit</span>
-        <h2 class="mt-1 u-2128fc">Size the trade before you take it.</h2>
-        <p class="muted mt-2 u-603124">Most beginners ask “how much can I make?”. Professionals ask “how much can I lose?”. Enter four numbers and this calculator tells you the largest position your risk limit allows.</p>
-
-        <div class="callout callout--tip mt-3">
-          <strong>The rule:</strong> risk a fixed 1% of your account per trade. Ten losing trades in a row then costs about 10% — painful, but survivable. At 10% risk per trade, the same streak cuts your account by two thirds.
-        </div>
-
-        <a class="btn btn-link mt-3" href="lessons/risk-management.html">
-          Read the full risk lesson
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-
-      <form class="calc-panel" data-calc novalidate>
-        <div class="calc-grid">
-          <div class="field">
-            <label for="calc-balance">Account balance (USD)</label>
-            <input id="calc-balance" type="number" inputmode="decimal" value="10000" min="1" step="100">
-          </div>
-          <div class="field">
-            <label for="calc-risk">Risk per trade (%)</label>
-            <input id="calc-risk" type="number" inputmode="decimal" value="1" min="0.1" max="100" step="0.1">
-            <span class="hint">Most pros stay at or below 1%</span>
-          </div>
-          <div class="field">
-            <label for="calc-stop">Stop loss (pips)</label>
-            <input id="calc-stop" type="number" inputmode="decimal" value="20" min="1" step="1">
-          </div>
-          <div class="field">
-            <label for="calc-pipvalue">Pip value per standard lot</label>
-            <input id="calc-pipvalue" type="number" inputmode="decimal" value="10" min="0.01" step="0.01">
-            <span class="hint">$10 for EUR/USD and most USD-quoted pairs</span>
-          </div>
-          <div class="field">
-            <label for="calc-leverage">Leverage</label>
-            <select id="calc-leverage">
-              <option value="1">1:1 (no leverage)</option>
-              <option value="10">1:10</option>
-              <option value="30">1:30</option>
-              <option value="50">1:50</option>
-              <option value="100" selected>1:100</option>
-              <option value="200">1:200</option>
-              <option value="500">1:500</option>
-            </select>
-          </div>
-        </div>
-
-        <p class="small u-b8aad4" data-calc-error hidden role="alert"></p>
-
-        <div class="calc-out">
-          <div>
-            <span>Max risk</span>
-            <strong data-out="risk">$100.00</strong>
-            <small>at your stop loss</small>
-          </div>
-          <div>
-            <span>Position size</span>
-            <strong data-out="lots">0.50</strong>
-            <small>lots · <span data-out="units">50,000</span> units</small>
-          </div>
-          <div>
-            <span>Margin required</span>
-            <strong data-out="margin">$500.00</strong>
-            <small>at your selected leverage</small>
-          </div>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- ============================================================== FAQ -->
-  <section class="section section--surface" id="faq">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="kicker">FAQ</span>
-          <h2>Questions beginners actually ask</h2>
-        </div>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq">
-          <summary>Can I learn forex trading for free?</summary>
-          <div class="faq-body">
-            <p>Yes. Every lesson on TradingForBeginners is free and there is no signup. Once you understand the basics, open a demo account with virtual money so you can practise without risking real capital.</p>
-          </div>
-        </details>
-        <details class="faq">
-          <summary>How much money do I need to start?</summary>
-          <div class="faq-body">
-            <p>Many brokers accept small deposits, but the size of your account matters less than your risk per trade. If you risk 1% per trade, a $500 account risks $5 — enough to learn the mechanics, not enough to get rich. Never trade money you cannot afford to lose.</p>
-          </div>
-        </details>
-        <details class="faq">
-          <summary>How long until I am profitable?</summary>
-          <div class="faq-body">
-            <p>There is no fixed timeline, and anyone who promises one is selling something. Most traders need months of deliberate practice, journaling and backtesting before results become consistent. Treat trading as a skill you build, not a shortcut you find.</p>
-          </div>
-        </details>
-        <details class="faq">
-          <summary>Do I need to quit my job to trade?</summary>
-          <div class="faq-body">
-            <p>No. Forex trades 24 hours a day, five days a week, so most beginners fit practice around work. A steady income also means you are not under pressure to make money from trading — which usually makes you a calmer, better trader.</p>
-          </div>
-        </details>
-        <details class="faq">
-          <summary>Is forex trading gambling?</summary>
-          <div class="faq-body">
-            <p>It can be, if you trade without a plan, oversize positions or chase losses. With a defined edge, fixed risk and a written plan, trading is a probabilities game — closer to running a business than placing a bet. The distinction is discipline, not the instrument.</p>
-          </div>
-        </details>
-        <details class="faq">
-          <summary>Why does this site link to brokers?</summary>
-          <div class="faq-body">
-            <p>Some broker links are affiliate links, which means we may earn a commission if you open an account — at no extra cost to you. That is how the lessons stay free. We only list brokers we would consider using ourselves, and our ratings are editorial. See the <a href="disclaimer.html">disclaimer</a>.</p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================== CTA -->
-  <section class="section section--tight">
-    <div class="container">
-      <div class="cta-band">
-        <h2>Your first lesson takes six minutes.</h2>
-        <p>No email, no upsell, no “secret strategy”. Just a clear explanation of how the forex market works — and what happens when you place a trade.</p>
-        <div class="cta-actions"><a class="btn btn-accent" href="lessons/foundation-01-what-is-trading.html">Start Lesson 1</a><a class="btn-split btn-split--dark" href="learn.html"><span class="btn-split-label">Browse lessons</span><span class="btn-split-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
-        <p class="fine">Free to use. No sign-up needed.</p>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <g fill="currentColor">
-              <rect x="3.2" y="10" width="3.6" height="4.5" rx="1"/>
-              <rect x="10.2" y="6" width="3.6" height="8.5" rx="1"/>
-              <rect x="17.2" y="9" width="3.6" height="7" rx="1"/>
-            </g>
-            <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-              <path d="M5 7.5v2.5M5 14.5v2"/>
-              <path d="M12 3.8v2.2M12 14.5v2.2"/>
-              <path d="M19 6.5v2.5M19 16v2"/>
-            </g>
-          </svg>
-        </span>
-        <span>Trading<span class="brand-accent">ForBeginners</span></span>
-      </a>
-      <p>A free, structured forex course for beginners. Learn the mechanics, respect the risk, and trade a plan.</p>
-    </div>
-
-    <div class="footer-col">
-      <h3>Learn</h3>
-      <ul>
-        <li><a href="lessons/foundation.html">Foundation course</a></li>
-        <li><a href="learn.html">Full curriculum</a></li>
-        <li><a href="lessons/what-is-forex.html">What is forex?</a></li>
-        <li><a href="lessons/currency-pairs.html">Currency pairs</a></li>
-        <li><a href="lessons/pips-lots-leverage.html">Pips &amp; lots</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h3>Tools</h3>
-      <ul>
-        <li><a href="#risk">Position size calculator</a></li>
-        <li><a href="lessons/risk-management.html">Risk management</a></li>
-        <li><a href="brokers.html">Broker comparison</a></li>
-        <li><a href="lessons/choose-a-broker.html">Choosing a broker</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h3>Legal</h3>
-      <ul>
-        <li><a href="disclaimer.html">Risk &amp; affiliate disclosure</a></li>
-        <li><a href="privacy.html">Privacy policy</a></li>
-        <li><a href="terms.html">Terms of use</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="container footer-bottom">
-    <p>© 2026 TradingForBeginners. All rights reserved.</p>
-    <nav aria-label="Legal">
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo-link" href="index.html" aria-label="Home"><svg class="logo" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-width="1.6"><path d="M7 4v20" stroke="#f26b4f"/><rect x="4" y="9" width="6" height="11" rx="1.4" fill="#f26b4f"/><path d="M18 3v21" stroke="#f3efd9"/><rect x="15" y="7" width="6" height="12" rx="1.4" fill="#f3efd9"/><path d="M29 2v16" stroke="#c9ef8a"/><rect x="26" y="4" width="6" height="9" rx="1.4" fill="#c9ef8a"/></g></svg></a>
+    <nav class="auth" aria-label="Account" data-auth>
+      <a class="btn btn-outline-light" href="account.html#login" data-auth-out>Log in</a>
+      <a class="btn btn-lime" href="account.html#register" data-auth-out>Sign up free</a>
+      <a class="btn btn-outline-light" href="account.html" data-auth-in hidden><span data-user-name>Your account</span></a>
     </nav>
   </div>
-
-  <div class="container">
-    <p class="risk-note"><strong>Risk warning:</strong> trading foreign exchange on margin carries a high level of risk and may not be suitable for everyone. Leverage can work against you as easily as for you. Before trading, consider your objectives, experience and risk appetite, and never risk money you cannot afford to lose. TradingForBeginners is an educational website, not a broker, investment adviser or signal service. Nothing here is financial advice. Affiliate links may earn us a commission.</p>
+</header>
+<div class="guest-bar" data-guest-bar><p class="wrap">You’re learning as a guest. <a href="account.html#register">Sign up or log in</a> to save your progress.</p></div>
+<main id="main" class="landing">
+  <div class="wrap">
+    <h1 class="hero-title">One short lesson at a time.</h1>
+    <p class="hero-lead">Free for everyone. Pass a short quiz to open the next lesson.</p>
+    <div class="chart" role="group" aria-label="The course chart. Every box opens its lessons.">
+      <div class="row row-one">
+        <a class="node node-shared node-wide" href="learn/foundation.html" data-box="foundation">
+          <span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span>
+          <strong class="node-big">1. Foundation</strong><span>How to earn, orders, risk warning</span><span class="node-count" data-box-count></span>
+        </a>
+      </div>
+      <div class="bus bus-down" aria-hidden="true"></div>
+      <div class="row row-five"><a class="node node-market" href="learn/market-forex.html" data-box="m-forex" data-choose-market="forex"><span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span><strong>Forex</strong><span>2. Market basics</span><span class="node-count" data-box-count></span></a><a class="node node-market" href="learn/market-gold.html" data-box="m-gold" data-choose-market="gold"><span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span><strong>Gold</strong><span>2. Market basics</span><span class="node-count" data-box-count></span></a><a class="node node-market" href="learn/market-crypto.html" data-box="m-crypto" data-choose-market="crypto"><span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span><strong>Crypto</strong><span>2. Market basics</span><span class="node-count" data-box-count></span></a><a class="node node-market" href="learn/market-stocks.html" data-box="m-stocks" data-choose-market="stocks"><span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span><strong>Stocks</strong><span>2. Market basics</span><span class="node-count" data-box-count></span></a><a class="node node-market" href="learn/market-indices.html" data-box="m-indices" data-choose-market="indices"><span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span><strong>Indices</strong><span>2. Market basics</span><span class="node-count" data-box-count></span></a></div>
+      <div class="bus bus-up" aria-hidden="true"></div>
+      <div class="node node-shared node-core" data-box="core">
+        <span class="node-icon" data-box-icon aria-hidden="true"></span>
+        <a class="core-title" href="learn/core.html"><strong class="node-big">3. Core skills (shared)</strong></a>
+        <span class="node-count" data-box-count></span>
+        <div class="chips"><a class="chip" href="learn/core.html#core-3.1" data-box="c-core-3.1">Charting</a><span class="chip-arrow" aria-hidden="true">→</span><a class="chip" href="learn/core.html#core-3.2" data-box="c-core-3.2">Strategy</a><span class="chip-arrow" aria-hidden="true">→</span><a class="chip" href="learn/core.html#core-3.3" data-box="c-core-3.3">Risk management</a><span class="chip-arrow" aria-hidden="true">→</span><a class="chip" href="learn/core.html#core-3.4" data-box="c-core-3.4">News events</a></div>
+        <div class="chips"><a class="chip" href="learn/core.html#core-3.5" data-box="c-core-3.5">Backtesting</a><span class="chip-arrow" aria-hidden="true">→</span><a class="chip" href="learn/core.html#core-3.6" data-box="c-core-3.6">Trading plan</a><span class="chip-arrow" aria-hidden="true">→</span><a class="chip" href="learn/core.html#core-3.7" data-box="c-core-3.7">Psychology</a></div>
+      </div>
+      <div class="bus bus-down" aria-hidden="true"></div>
+      <div class="row row-five"><a class="node node-market" href="learn/apply-forex.html" data-box="a-forex" data-choose-market="forex"><span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span><strong>Forex</strong><span>4. Apply + demo</span><span class="node-count" data-box-count></span></a><a class="node node-market" href="learn/apply-gold.html" data-box="a-gold" data-choose-market="gold"><span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span><strong>Gold</strong><span>4. Apply + demo</span><span class="node-count" data-box-count></span></a><a class="node node-market" href="learn/apply-crypto.html" data-box="a-crypto" data-choose-market="crypto"><span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span><strong>Crypto</strong><span>4. Apply + demo</span><span class="node-count" data-box-count></span></a><a class="node node-market" href="learn/apply-stocks.html" data-box="a-stocks" data-choose-market="stocks"><span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span><strong>Stocks</strong><span>4. Apply + demo</span><span class="node-count" data-box-count></span></a><a class="node node-market" href="learn/apply-indices.html" data-box="a-indices" data-choose-market="indices"><span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span><strong>Indices</strong><span>4. Apply + demo</span><span class="node-count" data-box-count></span></a></div>
+      <div class="bus bus-up" aria-hidden="true"></div>
+      <div class="row row-one">
+        <a class="node node-shared node-wide" href="graduate.html" data-box="graduate">
+          <span class="node-tag" data-box-tag hidden></span><span class="node-icon" data-box-icon aria-hidden="true"></span>
+          <strong class="node-big">5. Graduate</strong><span>Certificate + next market</span>
+        </a>
+      </div>
+      <p class="legend"><span class="key key-shared"></span>Shared by all students<span class="key key-market"></span>Per chosen market</p>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>Education only, not financial advice. Trading CFDs carries a high risk of losing money.</p>
+    <nav aria-label="Legal"><a href="disclaimer.html">Risk warning</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
   </div>
 </footer>
-
-<script src="assets/js/affiliates.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/path.js"></script>
-<script src="assets/js/account.js"></script>
-<script src="assets/js/tutor.js"></script>
+<script src="assets/js/account.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+<script src="assets/js/pip.js?v=1"></script>
 </body>
 </html>

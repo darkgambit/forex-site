@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="page-lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Test it, demo it, then go live small | TradingForBeginners</title>
+<meta name="description" content="A 10-trade backtest on stocks with one gap, your demo test, and the go-live checklist. Lesson 4.4.">
+<link rel="canonical" href="https://tradingforbeginners.pages.dev/lesson/stocks-4-4.html">
+<meta property="og:title" content="Test it, demo it, then go live small">
+<meta property="og:description" content="A 10-trade backtest on stocks with one gap, your demo test, and the go-live checklist. Lesson 4.4.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tradingforbeginners.pages.dev/lesson/stocks-4-4.html">
+<meta property="og:image" content="https://tradingforbeginners.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00463C">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<script src="../assets/js/boot.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+</head>
+<body data-item="stocks-4.4" data-item-market="stocks" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo-link" href="../index.html" aria-label="Home"><svg class="logo" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-width="1.6"><path d="M7 4v20" stroke="#f26b4f"/><rect x="4" y="9" width="6" height="11" rx="1.4" fill="#f26b4f"/><path d="M18 3v21" stroke="#f3efd9"/><rect x="15" y="7" width="6" height="12" rx="1.4" fill="#f3efd9"/><path d="M29 2v16" stroke="#c9ef8a"/><rect x="26" y="4" width="6" height="9" rx="1.4" fill="#c9ef8a"/></g></svg></a>
+    <nav class="auth" aria-label="Account" data-auth>
+      <a class="btn btn-outline-light" href="../account.html#login" data-auth-out>Log in</a>
+      <a class="btn btn-lime" href="../account.html#register" data-auth-out>Sign up free</a>
+      <a class="btn btn-outline-light" href="../account.html" data-auth-in hidden><span data-user-name>Your account</span></a>
+    </nav>
+  </div>
+</header>
+<div class="guest-bar" data-guest-bar><p class="wrap">You’re learning as a guest. <a href="../account.html#register">Sign up or log in</a> to save your progress.</p></div>
+<main id="main" class="page lesson" data-gate>
+  <div class="wrap narrow">
+    <article data-lesson-body>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/apply-stocks.html">Step 4: Apply + demo, Stocks</a><span aria-hidden="true"> › </span><span aria-current="page">Lesson 4.4</span></nav>
+      <h1>Test it, demo it, then go live small</h1>
+      <p class="meta"><span>About 8 minutes</span><span>Quiz: 3 questions</span><span class="meta-passed" data-passed hidden>Passed <span aria-hidden="true">✓</span></span></p>
+      <div class="topic"><p class="topic-title">A 10-trade backtest on stocks with one gap, your demo test, and the go-live checklist.</p><p>By the end, you can:</p><ul><li>Read a log where one loss is bigger than 1R</li><li>Run a demo test that fits slower trades</li><li>Tick every line of the go-live checklist before you use real money</li></ul></div>
+      <section class="discussion"><ol class="points"><li><div><strong class="pt-title">Backtest your stocks first</strong><p>Use 2 or 3 years of Daily + H1 charts on 2 to 4 stocks. Stock setups are slower, so you need more history. Do 20 trades to learn and at least 50 before real money.</p></div></li><li><div><strong class="pt-title">Log gaps honestly</strong><p>If the price opened past your stop, write the <strong>real</strong> loss, like −1.8R. Don’t write −1R because that was the plan.</p></div></li><li><div><strong class="pt-title">Look up old earnings dates</strong><p>Skip old setups that came just before earnings. Your test must follow the same rules as your plan.</p></div></li><li><div><strong class="pt-title">Then test on demo</strong><p>Trade your plan on demo for 20 trades or one month, whichever takes <strong>longer</strong>. One month of Daily + H1 may give only a few trades.</p></div></li><li><div><strong class="pt-title">Your go-live checklist</strong></div></li><li><div>Risk 1% or less on every trade</div></li><li><div>A stop loss on every trade</div></li><li><div>Earnings date checked on every trade</div></li><li><div>Every trade in the journal</div></li><li><div>Start live at <strong>half</strong> your demo risk (0.5%)</div></li><li><div>Expect live trading to feel harder</div></li></ol></section>
+      <section class="example"><h2>Example: Ten stock backtest trades (made-up results)</h2><figure class="pic"><img src="../assets/course/img-de86551dd9.jpg" alt="The running total of ten made-up stock test trades in R, with the maximum drawdown marked." loading="lazy" decoding="async"></figure><p>Results in order: +2, −1, +2, −1.8, −1, +2, −1, +2, −1, +2. Trade 4 opened past its stop.</p><div class="table-wrap"><table><thead><tr><th scope="col"><strong>Number</strong></th><th scope="col"><strong>Working</strong></th><th scope="col"><strong>Result</strong></th></tr></thead><tbody><tr><th scope="row">Win rate</th><td>5 wins ÷ 10 trades</td><td>50%</td></tr><tr><th scope="row">Total</th><td>(5 × +2R) − (1 + 1.8 + 1 + 1 + 1)</td><td>+4.2R</td></tr><tr><th scope="row">Expectancy</th><td>+4.2R ÷ 10</td><td>+0.42R per trade</td></tr><tr><th scope="row">Maximum drawdown</th><td>From +3R down to +0.2R</td><td>−2.8R</td></tr></tbody></table></div><p>One gap cost almost twice the plan. With 1% risk, that is still only 1.8% of the account.</p></section>
+      
+      <div class="tool" data-tool="downloads" data-market="stocks"></div>
+      <details class="fold"><summary>New words</summary><dl class="words"><div class="word"><dt>Gap loss</dt><dd>A loss bigger than 1R because the price jumped past your stop.</dd></div><div class="word"><dt>Sample</dt><dd>The group of trades in your test.</dd></div></dl></details>
+      <details class="fold"><summary>Try it (optional)</summary><div class="fold-body"><ol class="points"><li><div>Download the backtest log. Enter 5 trades from last year’s Apple chart.</div></li><li><div>Mark any trade that opened past its stop and write the real result.</div></li><li><div>Set a demo target: 20 trades or one month, whichever takes longer.</div></li></ol><p class="muted small">Nothing is sent to us. This is just for you.</p></div></details>
+      <div class="lesson-actions">
+        <a class="btn btn-ghost" href="../learn/apply-stocks.html"><span aria-hidden="true">←</span> All lessons</a>
+        <a class="btn btn-primary" href="../quiz.html?id=stocks-4.4">Take the quiz <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <section class="locked" data-locked hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/apply-stocks.html">Step 4: Apply + demo, Stocks</a><span aria-hidden="true"> › </span><span aria-current="page">Lesson 4.4</span></nav>
+      <h1>Test it, demo it, then go live small</h1>
+      <p class="lead">This opens when you pass everything before it.</p>
+      <a class="btn btn-primary" data-next-link href="../index.html"></a>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>Education only, not financial advice. Trading CFDs carries a high risk of losing money.</p>
+    <nav aria-label="Legal"><a href="../disclaimer.html">Risk warning</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+  </div>
+</footer>
+<script src="../assets/js/account.js?v=1"></script>
+<script src="../assets/js/app.js?v=1"></script>
+<script src="../assets/js/tools.js?v=1"></script>
+<script src="../assets/js/pip.js?v=1"></script>
+</body>
+</html>
