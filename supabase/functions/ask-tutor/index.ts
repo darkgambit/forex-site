@@ -1,5 +1,7 @@
 // Lesson tutor: passes a signed-in student's question to the n8n workflow that
-// answers only from the Foundation lessons. The browser never sees the n8n
+// answers only from the course lessons. It first looks up the few lessons that
+// match the question (from the site's own kb.json) and sends only those, so
+// each AI request stays small. The browser never sees the n8n
 // key (kept in Supabase Vault, or an N8N_TUTOR_KEY function secret). Each student gets a small daily
 // allowance, counted in public.ai_usage by use_tutor_question().
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -10,6 +12,66 @@ const ALLOWED = new Set([
 ]);
 const DAILY_LIMIT = 20;
 const N8N_URL = "https://n8n-d7yx.srv1842740.hstgr.cloud/webhook/tfb-lesson-tutor";
+const KB_URL = "https://tradingforbeginners.pages.dev/assets/data/kb.json";
+const MAX_CONTEXT = 9000; // characters of lesson text sent with one question
+
+type KbLesson = { id: string; num: string; title: string; market: string | null; words: string[]; text: string };
+let kb: { lessons: (KbLesson & { tt: string[]; wt: string[]; bt: Set<string> })[]; at: number } | null = null;
+
+const STOP = new Set(("a an the is are was what whats how do does did i me my you your to of in on for and or it its " +
+  "mean means meaning about tell explain please can should when where why which with this that be ano ang ng sa mga " +
+  "ba po paano bakit kung yung na ko ako").split(" "));
+function tokens(s: string) {
+  return s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9%]+/g, " ").split(" ")
+    .filter((w) => w && !STOP.has(w))
+    .map(stem);
+}
+// rough word endings, so "backtesting" matches "backtest" and "trades" matches "trade"
+function stem(w: string) {
+  if (w.length > 6 && w.endsWith("ing")) w = w.slice(0, -3);
+  else if (w.length > 5 && w.endsWith("ed")) w = w.slice(0, -2);
+  else if (w.length > 4 && w.endsWith("es") && !w.endsWith("ses")) w = w.slice(0, -2);
+  else if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) w = w.slice(0, -1);
+  if (w.length > 4 && w.endsWith("e")) w = w.slice(0, -1);
+  return w;
+}
+async function loadKb() {
+  if (kb && Date.now() - kb.at < 3600_000) return kb;
+  let r = await fetch(KB_URL, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) r = await fetch(KB_URL.replace("://", "://preview."), { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error("kb " + r.status);
+  const d = await r.json() as { lessons: KbLesson[] };
+  kb = {
+    at: Date.now(),
+    lessons: d.lessons.map((l) => ({ ...l, tt: tokens(l.title), wt: tokens(l.words.join(" ")), bt: new Set(tokens(l.text)) })),
+  };
+  return kb;
+}
+// the lessons that best match the question; the lesson the student is reading comes first
+async function contextFor(question: string, lessonTitle: string) {
+  let data;
+  try { data = await loadKb(); } catch (e) { console.error("kb load failed", (e as Error).message); return ""; }
+  const q = tokens(question);
+  const scored = data.lessons.map((l) => {
+    let s = 0;
+    for (const t of q) {
+      if (l.tt.includes(t)) s += 4;
+      if (l.wt.includes(t)) s += 3;
+      if (l.bt.has(t)) s += 1;
+    }
+    if (lessonTitle && l.title.toLowerCase() === lessonTitle.toLowerCase()) s += 6;
+    return { l, s };
+  }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
+  const top = scored.length ? scored[0].s : 0;
+  const best = scored.filter((x) => x.s >= Math.max(2, top * 0.3)).slice(0, 4);
+  let out = "";
+  for (const { l } of best) {
+    const block = `### Lesson ${l.num}: ${l.title}\n${l.text}\n\n`;
+    if (out.length + block.length > MAX_CONTEXT) break;
+    out += block;
+  }
+  return out;
+}
 
 function cors(origin: string | null) {
   const h: Record<string, string> = {
@@ -75,7 +137,7 @@ Deno.serve(async (req) => {
     const r = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-tfb-key": key },
-      body: JSON.stringify({ userId: who.user.id, question, lesson }),
+      body: JSON.stringify({ userId: who.user.id, question, lesson, context: await contextFor(question, lesson) }),
       signal: AbortSignal.timeout(25000),
     });
     if (!r.ok) throw new Error(`n8n answered ${r.status}`);

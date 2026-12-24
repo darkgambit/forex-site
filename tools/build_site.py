@@ -523,6 +523,7 @@ def build_data(cmap):
     if PRIVATE:
         open(os.path.join(DATA, "test_answers.sql"), "w").write("\n".join(sql) + "\n")
     build_pip(ddir)
+    build_kb(ddir)
 
 
 def build_pip(ddir):
@@ -554,6 +555,40 @@ def build_pip(ddir):
                for l in LESSONS]
     json.dump({"words": entries, "lessons": lessons}, open(os.path.join(ddir, "pip.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     print("pip entries", len(entries))
+
+
+def build_kb(ddir):
+    """Plain lesson text for Pip's AI helper: the server picks the few lessons
+    that match a question and sends only those to the AI. No quiz answers."""
+    def plain(x):
+        return re.sub(r"\*\*", "", x)
+
+    def blk(bs):
+        out = []
+        for b in bs:
+            if b["type"] in ("p", "li"):
+                out.append(plain(b["text"]))
+            elif b["type"] == "table":
+                out.append("\n".join(" | ".join(plain(c) for c in r) for r in b["rows"]))
+            elif b["type"] == "img" and b.get("alt"):
+                out.append("[Picture: " + b["alt"] + "]")
+        return out
+
+    items = []
+    for l in LESSONS:
+        parts = ["Topic: " + l["topic"], "You will be able to: " + "; ".join(plain(a) for a in l["able"])]
+        parts += blk(l["discussion"])
+        if l["example"]["blocks"]:
+            parts.append("Example: " + l["example"]["title"])
+            parts += blk(l["example"]["blocks"])
+        parts += ["On the website: " + x for x in l["on_site"]]
+        parts += ["New word, " + w["word"] + ": " + plain(w["meaning"]) for w in l["words"]]
+        if l["try"]:
+            parts.append("Try it (optional):")
+            parts += blk(l["try"])
+        items.append({"id": l["id"], "num": l["num"], "title": l["title"], "market": l["market"],
+                      "words": [w["word"] for w in l["words"]], "text": "\n".join(parts)})
+    json.dump({"lessons": items}, open(os.path.join(ddir, "kb.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 
 
 def build_sitemap():
