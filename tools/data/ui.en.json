@@ -34,21 +34,61 @@
     "lessons_passed_of": "{n} of {m} lessons passed",
     "locked": "Locked",
     "done": "Finished",
-    "chart_label": "The course chart. Every box opens its lessons."
+    "chart_label": "The course chart. Every box opens its lessons.",
+    "state_done": "Done",
+    "state_ongoing": "In progress",
+    "state_locked": "Locked",
+    "in_progress": "In progress"
   },
   "markets": {
-    "forex": {"name": "Forex", "line": "Currencies like EURUSD. Open almost 24 hours, Monday to Friday.", "tag": "Good first choice"},
-    "gold": {"name": "Gold", "line": "XAUUSD. Busy at the London open and when New York joins.", "tag": "Good first choice"},
-    "crypto": {"name": "Crypto", "long": "Crypto (Bitcoin)", "line": "Bitcoin only. Open every day, even weekends, and moves fast.", "tag": "Not for a first market"},
-    "stocks": {"name": "Stocks", "line": "Company shares like Apple. Only open during exchange hours.", "tag": ""},
-    "indices": {"name": "Indices", "line": "A basket of big companies, like US500 and NAS100.", "tag": ""}
+    "forex": {
+      "name": "Forex",
+      "line": "Currencies like EURUSD. Open almost 24 hours, Monday to Friday.",
+      "tag": "Good first choice"
+    },
+    "gold": {
+      "name": "Gold",
+      "line": "XAUUSD. Busy at the London open and when New York joins.",
+      "tag": "Good first choice"
+    },
+    "crypto": {
+      "name": "Crypto",
+      "long": "Crypto (Bitcoin)",
+      "line": "Bitcoin only. Open every day, even weekends, and moves fast.",
+      "tag": "Not for a first market"
+    },
+    "stocks": {
+      "name": "Stocks",
+      "line": "Company shares like Apple. Only open during exchange hours.",
+      "tag": ""
+    },
+    "indices": {
+      "name": "Indices",
+      "line": "A basket of big companies, like US500 and NAS100.",
+      "tag": ""
+    }
   },
   "steps": {
-    "1": {"title": "Step 1: Foundation", "lead": "12 short lessons and a checkpoint. Every student starts here."},
-    "2": {"title": "Step 2: {market}", "lead": "The basics of your market, then an end test."},
-    "3": {"title": "Step 3: Core skills", "lead": "27 lessons in 7 topics. Shared by every market."},
-    "4": {"title": "Step 4: Apply + demo, {market}", "lead": "Put the core skills to work on your market, on a demo account."},
-    "5": {"title": "Step 5: Graduate", "lead": "The final quiz and your certificate."}
+    "1": {
+      "title": "Step 1: Foundation",
+      "lead": "12 short lessons and a checkpoint. Every student starts here."
+    },
+    "2": {
+      "title": "Step 2: {market}",
+      "lead": "The basics of your market, then an end test."
+    },
+    "3": {
+      "title": "Step 3: Core skills",
+      "lead": "27 lessons in 7 topics. Shared by every market."
+    },
+    "4": {
+      "title": "Step 4: Apply + demo, {market}",
+      "lead": "Put the core skills to work on your market, on a demo account."
+    },
+    "5": {
+      "title": "Step 5: Graduate",
+      "lead": "The final quiz and your certificate."
+    }
   },
   "markets_page": {
     "title": "Choose your market",
@@ -61,7 +101,10 @@
     "open": "Open",
     "locked": "Locked",
     "choose_market": "Choose your market",
-    "questions_pass": "{n} questions. Pass with {p}."
+    "questions_pass": "{n} questions. Pass with {p}.",
+    "up_next": "Up next",
+    "done_of": "{n} of {m} done",
+    "group_done": "Done"
   },
   "lesson": {
     "lesson": "Lesson {num}",

@@ -392,3 +392,70 @@ html.js.gate-ready main[data-gate] { visibility: visible; }
 .points li > div > p { margin: .35rem 0 0; }
 .pt-title { display: block; font-family: var(--font-title); font-size: 1.12rem; }
 .cert-section .btn { margin-bottom: 1.2rem; }
+
+/* ------------------------------------------- progress states + animations */
+/* --p (0..1) is set per box, topic and row by app.js; registering it lets bars grow from 0 */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* chart boxes */
+.node { padding-bottom: 1.35rem; transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease, opacity .2s ease, filter .2s ease; }
+.node.is-done { border-color: var(--ok); background: linear-gradient(180deg, #f2fbf5, #dff2e7); }
+.node-market.is-done { color: var(--mk-ink); background: linear-gradient(180deg, #f1fbf4, #e4f1ec); }
+.node.is-ongoing:not(.is-current) { box-shadow: 0 0 0 3px var(--lime-2); }
+.node.is-locked { opacity: .62; filter: saturate(.55); }
+.node.is-locked:hover { opacity: .85; }
+.node-bar { position: absolute; left: 14%; right: 14%; bottom: .6rem; height: 6px; border-radius: 99px; background: rgb(20 32 28 / .1); overflow: hidden; }
+.node-bar-fill { display: block; height: 100%; width: calc(var(--p) * 100%); border-radius: inherit; background: var(--ok); }
+.node.is-done .node-bar-fill { background: linear-gradient(90deg, var(--ok), #2fbf72); }
+
+/* Core skills topics */
+.chip { position: relative; overflow: hidden; border: 2px solid transparent; transition: background-color .2s ease, border-color .2s ease, opacity .2s ease; }
+.chip::before { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--p) * 100%); background: var(--ok); }
+.chip.is-done { background: var(--ok-soft); border-color: var(--ok); color: var(--green-dark); }
+.chip.is-done::before { display: none; }
+.chip.is-ongoing { background: var(--lime); border-color: var(--lime-2); }
+.chip.is-current { border-color: var(--ok); }
+.chip.is-locked { opacity: .55; }
+
+/* lesson rows */
+.lrow.is-current { background: linear-gradient(90deg, var(--lime), rgb(230 245 200 / 0)); box-shadow: inset 4px 0 0 var(--ok); }
+.lrow.is-current .row-state { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+.up-next { display: inline-block; margin-left: .7rem; padding: .12rem .6rem; border-radius: 99px; background: var(--ok); color: #fff; font-size: .78rem; font-weight: 700; vertical-align: .15em; white-space: nowrap; }
+.lrow.is-passed .lrow-title { color: var(--ink); }
+.lrow.is-passed .lrow-num { color: var(--ok); }
+
+/* group and step progress */
+.group-progress, .page-progress { display: flex; align-items: center; gap: .9rem; margin: -.2rem 0 .8rem; color: var(--muted); font-size: .92rem; font-weight: 600; }
+.page-progress { margin: .2rem 0 1.6rem; font-size: 1rem; }
+.pg-text { white-space: nowrap; min-width: 7.5rem; }
+.pg-bar { flex: 1; max-width: 18rem; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.pg-fill { display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--ok); border-radius: inherit; }
+.group-progress.is-done, .page-progress.is-done { color: var(--ok); }
+.group.is-done h2::after { content: " ✓"; color: var(--ok); }
+
+/* legend for the states */
+.legend-states { margin-top: .6rem; }
+.state-key { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 6px; margin-left: 1rem; position: relative; overflow: hidden; font-size: .75rem; color: #fff; }
+.state-key:first-child { margin-left: 0; }
+.sk-done { background: var(--ok); }
+.sk-done::after { content: "✓"; font-weight: 800; }
+.sk-ongoing { background: var(--lime); border: 2px solid var(--lime-2); }
+.sk-ongoing span { position: absolute; left: 0; bottom: 0; height: 4px; width: 55%; background: var(--ok); }
+.sk-locked { background: #d5dbd8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* one staggered reveal when the page opens: bars grow, finished checks pop */
+  .node-bar-fill, .chip::before, .pg-fill { animation: grow 1s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms) both; }
+  @keyframes grow { from { --p: 0; } }
+  .node.is-done .node-icon, .lrow.is-passed .row-state { animation: pop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .node.is-done .node-icon { animation-delay: calc(var(--d, 0ms) + 450ms); }
+  .lrow.is-passed .row-state { animation-delay: calc(var(--i, 0) * 45ms); }
+  @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  /* where you are now: a soft pulse, and the arrow on the next lesson nudges forward */
+  .chip.is-current { animation: chip-here 2.4s ease-out infinite; }
+  @keyframes chip-here { 0%, 70% { box-shadow: 0 0 0 0 rgb(17 128 79 / .35); } 100% { box-shadow: 0 0 0 10px transparent; } }
+  .lrow.is-current .row-state svg { animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+  .sk-ongoing span { animation: legend-fill 2.4s ease-in-out infinite; }
+  @keyframes legend-fill { 0% { width: 15%; } 60%, 100% { width: 85%; } }
+}
